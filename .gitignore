@@ -1,0 +1,89 @@
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+**/.DS_Store
+
+# ---- Launcher-managed / per-player ----
+.curseclient
+/minecraftinstance.json
+options.txt
+usercache.json
+usernamecache.json
+/keybinding presets/
+
+# ---- Logs, crash dumps, debug output ----
+*.log
+*.log.gz
+hs_err_pid*.log
+replay_pid*.log
+crash-reports/
+logs/
+/dumps/
+
+# ---- Worlds and generated output ----
+saves/
+downloads/
+screenshots/
+local/
+fancymenu_data/
+modernfix/
+moonlight-global-datapacks/
+visual_keybinder/
+xaero/
+XaeroWaypoints**/
+/.cache/
+/.ai/
+
+# ---- Mixin / native caches ----
+.mixin.out/
+**/.mixin.out/
+
+# ---- Mod jars: fetched by ./fetch.sh from mods.json ----
+mods/*.jar
+# Kept in git ("repo" entries in mods.json). Own mods:
+!mods/__PACK_ID__*.jar
+!mods/packfinder-*.jar
+# Third-party jars kept in git (add a row to THIRD_PARTY_NOTICES.md for each):
+
+# ---- Resource packs: fetched by ./fetch.sh from mods.json ----
+resourcepacks/*.zip
+
+# ---- Mods not shipped with the pack ----
+
+# ---- Config: runtime-only paths ----
+config/spark/tmp/
+config/spark/activity.json
+config/spark/*.sparkheap
+config/spark/*.sparkprofile
+config/xaero/
+config/oculus.properties
+config/defaults.properties
+config/embeddium-fingerprint.json
+config/fml.toml
+config/jei/ingredient-list-mod-sort-order.ini
+
+# ---- Config: written by mods, not settings (not all come back on launch) ----
+config/fancymenu/ui_themes/
+config/fancymenu/layout_editor/
+config/fancymenu/user_variables.db
+
+# ---- Backups (git history covers these) ----
+backups/
+*.bak
+*.backup
+*backup*.zip
+
+# ---- Build output ----
+__pycache__/
+*.pyc
+# Mod sources (built jars are copied into mods/)
+mod-src/*/build/
+mod-src/*/.gradle/
+mod-src/*/run/
+mod-src/*/bin/
+# Pack publishing
+python/publish/build/
+python/publish/.gradle/
+# Rust tools
+/tools/*/target/

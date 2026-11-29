@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "__PACK_NAME__ core data (tags, recipes, tuning read by the core mod)",
+    "pack_format": 15
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mods": [
+    {
+      "file": "packfinder-1.0.0.jar",
+      "source": "repo"
+    }
+  ],
+  "resourcepacks": []
+}
