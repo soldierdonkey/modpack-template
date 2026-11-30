@@ -6,7 +6,7 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 
 | Path | What it is |
 | --- | --- |
-| `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder`. New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
+| `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder` (a [submodule](docs/features/submodules.md)). New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
 | `config/`, `defaultconfigs/` | Mod configs, and server config defaults copied into new worlds. |
 | `datapacks/`, `resourcepacks/` | Every pack here is always loaded, by [packfinder](docs/features/packfinder.md) (priority in `config/packfinder/`). All custom data lives in `datapacks/__PACK_ID___*`. |
 | `python/` | Helper and generator scripts, one folder per area (`publish/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |

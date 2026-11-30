@@ -1,0 +1,4 @@
+[submodule "mod-src/packfinder"]
+	path = mod-src/packfinder
+	url = https://github.com/soldierdonkey/packfinder.git
+	branch = main

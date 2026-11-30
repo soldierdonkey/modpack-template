@@ -53,5 +53,5 @@ A CurseForge project page, including its description, logo and license, is set u
 - Never commit the token. It is read only from the environment or the user-level `~/.gradle/gradle.properties`.
 - A new in-house pack is published only once it has a `pack.properties`; give it a `README.md` and `CHANGELOG.md` too.
 - Don't put a published pack zip in `datapacks/` or `resourcepacks/` next to its folder: both would load.
-- A run with no names rebuilds every mod.
+- A run with no names rebuilds every mod, and uploads those with a project ID, including the shared [packfinder](packfinder.md#gotchas).
 - Every mod build rewrites the jars in `mods/`. The contents stay the same, but zip timestamps differ, so git shows them as modified. Restore them (`git checkout -- mods/<jar>`) when the mod didn't actually change.

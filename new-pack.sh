@@ -7,17 +7,20 @@
 # <target-dir> is usually the CurseForge instance folder (create the instance in the app first). It may exist,
 # but must not be a git repo yet, and no template file may already exist in it.
 #
+# The template's git submodules are added to the new pack from their own repos, at the commits recorded here,
+# so this needs network access and a git clone of the template.
+#
 # Options:
 #   --description TEXT  one sentence for README.md (default: a TODO)
 #   --author NAME       mod author (default: git config user.name)
 #   --group GROUP       Java group, e.g. io.github.name (default: io.github.<author, lowercased>)
 #   --forge VERSION     Forge build, e.g. 47.4.10 (default: from <target-dir>/minecraftinstance.json, else 47.4.10)
 #   --rcon-port PORT    run-pack's command listener port, unique per instance (default: 25578)
-#   --no-git            don't run git init
+#   --no-git            don't run git init; submodules are then left out, with the commands to add them
 #   --force-version     continue when minecraftinstance.json isn't Minecraft 1.20.1 with Forge
 set -euo pipefail
 
-usage() { sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
+usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
 [ $# -ge 1 ] && { [ "$1" = -h ] || [ "$1" = --help ]; } && usage 0
 [ $# -lt 3 ] && usage
 
@@ -68,8 +71,23 @@ UPPER="$(echo "$ID" | tr '[:lower:]' '[:upper:]')"
 GROUP_PATH="${GROUP//.//}"
 TODAY="$(date +%Y-%m-%d)"
 
-# Files to copy: everything except the template's own files
-FILES="$(cd "$HERE" && find . -type f ! -path './.git/*' ! -name .DS_Store ! -path ./new-pack.sh ! -path ./TEMPLATE.md | sed 's|^\./||' | sort)"
+# The template's submodules, as "path url branch commit"
+SUBMODULES=()
+SKIP=(! -path './.git/*' ! -name .DS_Store ! -path ./new-pack.sh ! -path ./TEMPLATE.md ! -path ./.gitmodules)
+if [ -f "$HERE/.gitmodules" ]; then
+  while read -r key path; do
+    key="${key%.path}"
+    url="$(git config -f "$HERE/.gitmodules" "$key.url")"
+    branch="$(git config -f "$HERE/.gitmodules" "$key.branch" || echo main)"
+    commit="$(git -C "$HERE" ls-files -s -- "$path" 2>/dev/null | awk '$1 == "160000" {print $2}' || true)"
+    [ -n "$commit" ] || { echo "No recorded commit for the submodule $path: the template must be a git clone" >&2; exit 1; }
+    SUBMODULES+=("$path $url $branch $commit")
+    SKIP+=(! -path "./$path/*")
+  done < <(git config -f "$HERE/.gitmodules" --get-regexp '\.path$')
+fi
+
+# Files to copy: everything except the template's own files and submodules
+FILES="$(cd "$HERE" && find . -type f "${SKIP[@]}" | sed 's|^\./||' | sort)"
 
 # Where each file lands once placeholders in its path are filled; refuse to overwrite anything
 dest_path() {
@@ -85,10 +103,30 @@ while IFS= read -r f; do
   [ -e "$TARGET/$d" ] && conflicts+=("$d")
 done <<< "$FILES"
 [ -e "$TARGET/mod-src/$ID" ] && conflicts+=("mod-src/$ID/")
+[ -e "$TARGET/.gitmodules" ] && conflicts+=(".gitmodules")
+for entry in ${SUBMODULES[@]+"${SUBMODULES[@]}"}; do
+  read -r path _ <<< "$entry"
+  [ "$path" = "mod-src/$ID" ] && { echo "pack_id $ID is taken by the template's submodule $path" >&2; exit 1; }
+  [ -e "$TARGET/$path" ] && conflicts+=("$path/")
+done
 if [ ${#conflicts[@]} -gt 0 ]; then
   echo "These already exist in $TARGET, nothing was copied:" >&2
   printf '  %s\n' "${conflicts[@]}" >&2
   exit 1
+fi
+
+# A submodule that can't be fetched would leave a half-made pack, so check before copying anything.
+if [ "$GIT" = yes ]; then
+  for entry in ${SUBMODULES[@]+"${SUBMODULES[@]}"}; do
+    read -r path url _ commit <<< "$entry"
+    probe="$(mktemp -d)"
+    if ! git clone -q --bare "$url" "$probe" || ! git -C "$probe" cat-file -e "$commit^{commit}"; then
+      rm -rf "$probe"
+      echo "Can't get commit $commit of $path from $url. Nothing was copied." >&2
+      exit 1
+    fi
+    rm -rf "$probe"
+  done
 fi
 
 # Copy, filling placeholders in paths
@@ -132,12 +170,40 @@ left="$(cd "$TARGET" && for f in "${COPIED[@]}"; do [ -f "$f" ] && echo "$f"; do
   xargs -0 grep -IlE '__(PACK_[A-Z]+|AUTHOR|GROUP|GROUP_PATH|FORGE_VERSION|RCON_PORT|DATE)__' 2>/dev/null || true)"
 [ -n "$left" ] && { echo "Warning: unfilled placeholders in:" >&2; echo "$left" >&2; }
 
-if [ "$GIT" = yes ]; then git -C "$TARGET" init -q -b main && echo "Initialised a git repo (nothing committed)."; fi
+# The commands that add one submodule at the template's commit
+submodule_commands() {
+  read -r path url branch commit <<< "$1"
+  echo "git submodule add -b $branch $url $path"
+  echo "git -C $path checkout -q $commit"
+  echo "git add $path"
+}
+
+MANUAL=""
+if [ "$GIT" = yes ]; then
+  git -C "$TARGET" init -q -b main
+  for entry in ${SUBMODULES[@]+"${SUBMODULES[@]}"}; do
+    read -r path url branch commit <<< "$entry"
+    if ! { git -C "$TARGET" submodule add -q -b "$branch" "$url" "$path" &&
+           { [ "$(git -C "$TARGET/$path" rev-parse HEAD)" = "$commit" ] || git -C "$TARGET/$path" checkout -q "$commit"; } &&
+           git -C "$TARGET" add "$path"; }; then
+      echo "The pack was copied, but adding the submodule $path failed. In $TARGET, finish it with:" >&2
+      submodule_commands "$entry" | sed 's/^/  /' >&2
+      exit 1
+    fi
+  done
+  echo "Initialised a git repo (nothing committed; submodules are staged)."
+else
+  for entry in ${SUBMODULES[@]+"${SUBMODULES[@]}"}; do
+    MANUAL+=$'\n'"$(submodule_commands "$entry" | sed 's/^/       /')"
+  done
+fi
 
 cat <<EOF
 Created $NAME ($ID) in $TARGET
   Forge $FORGE, author $AUTHOR, Java group $GROUP.$ID, run-pack port $PORT
-
+${MANUAL:+
+Submodules were left out (--no-git). In $TARGET, after git init:$MANUAL
+}
 Next steps (in $TARGET):
   1. cd mod-src/$ID && ./gradlew build        # needs JDK 17 or 21; copies the jar into mods/
   2. ./fetch.sh --generate                     # lists the instance's mods in mods.json (needs Rust)

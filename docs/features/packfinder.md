@@ -4,6 +4,7 @@ Own mod (`packfinder`) that keeps every pack in `resourcepacks/` and `datapacks/
 
 ## Files
 
+- `mod-src/packfinder/`: git submodule of <https://github.com/soldierdonkey/packfinder> ([submodules](submodules.md)), with its own README, CHANGELOG, LICENSE (MIT) and `.gitignore`. The `mod-src/` paths below are in that repo.
 - `mod-src/packfinder/src/main/java/io/github/soldierdonkey2/packfinder/PackFinder.java`: mod entry point, adds the pack sources on `AddPackFindersEvent`.
 - `mod-src/packfinder/src/main/java/io/github/soldierdonkey2/packfinder/FolderPacks.java`: lists one folder, reads its order file, sorts its packs.
 - `mod-src/packfinder/src/main/java/io/github/soldierdonkey2/packfinder/mixin/PackRepositoryMixin.java`: applies the order to the selected packs.
@@ -39,4 +40,7 @@ Edits apply on F3+T (resource packs) or `/reload` (datapacks).
 
 - Any pack a player drops into `resourcepacks/` or `datapacks/` is forced on. One that needs a missing mod can crash the game at load.
 - A pack update that renames its file drops it to the unlisted group until the order file is updated. The log warns `[PackFinder] ... lists <name>, which is not a pack`.
-- `mods/packfinder-1.0.0.jar` is tracked in git (a `repo` entry in `mods.json`) and its source is in `mod-src/packfinder/`. Winterheart uses the same mod; port fixes between the copies by hand.
+- `mods/packfinder-1.0.0.jar` is tracked in git (a `repo` entry in `mods.json`). Other packs share the source repo, so change the mod there and move this repo's pointer ([submodules](submodules.md#changing-a-submodule-mod)).
+- The submodule's `mod_version` is 1.0.1, ahead of the tracked 1.0.0 jar. The next build writes `packfinder-1.0.1.jar` in its place: then run `./fetch.sh --generate` ([fetch](fetch.md)). The tracked jar also predates the license change: it declares `All Rights Reserved`.
+- The submodule sets `curseforge_project_id`, so `./publish.sh` with a CurseForge token uploads packfinder to that project when run with no names ([mod-publishing](mod-publishing.md)).
+- Its `build.gradle` lacks the mod template's `mod-src/` check, so a build in a clone elsewhere still writes to `../../mods`.

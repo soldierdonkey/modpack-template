@@ -1,10 +1,10 @@
 # submodules
 
-A mod that is useful beyond __PACK_NAME__ can have its own repo, mounted here as a git submodule. This repo records one commit of it; `./update-pointers.sh` moves that record.
+A mod that is useful beyond __PACK_NAME__ can have its own repo, mounted here as a git submodule. This repo records one commit of it; `./update-pointers.sh` moves that record. [packfinder](packfinder.md) is one.
 
 ## Files
 
-- `.gitmodules`: the list of submodules, with each one's path, URL and branch (`main`). Git creates it with the first submodule.
+- `.gitmodules`: the list of submodules, with each one's path, URL and branch (`main`).
 - `update-pointers.sh`: commits the new submodule commits here.
 - `mod-src/_template/new-mod.sh`: `--standalone` creates a mod in its own repo ([mod-template](mod-template.md#standalone-mods)).
 - `publish.sh`: stops if a submodule isn't checked out.

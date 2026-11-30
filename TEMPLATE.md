@@ -17,6 +17,8 @@ This file and `new-pack.sh` stay here and are not copied. Everything else in thi
 
 `./new-pack.sh --help` lists the options (`--author`, `--group`, `--forge`, `--rcon-port`, `--no-git`, `--force-version`). The script refuses to start if the target is already a git repo or if any skeleton file already exists there, so it never overwrites anything.
 
+Submodules are not copied as files. The script adds each one to the new pack from its own repo, at the commit the template records, and stages it. It checks that it can fetch them before copying anything, so it needs network access, and this folder must be a git clone (it doesn't need its own submodules checked out). With `--no-git` it leaves them out and prints the commands to add them.
+
 ## What a new pack gets
 
 | Path | Copied from Winterheart as | Feature doc |
@@ -28,14 +30,14 @@ This file and `new-pack.sh` stay here and are not copied. Everything else in thi
 | `docs/` | `README.md` (feature index), `feature-map.md`, `data-map.md`, `TODO.md`, `_template.md`, `todo/`, `audits/`, and the feature docs listed in this table | |
 | `mod-src/_template/` | Mod template + `new-mod.sh`, with group, author and pack name filled in | [mod-template](docs/features/mod-template.md) |
 | `mod-src/<pack_id>/` | New core mod: scaffolded with `new-mod.sh`, plus run-pack's command listener (`remote/`) | [core](docs/features/core.md) |
-| `mod-src/packfinder/`, `mods/packfinder-1.0.0.jar` | Unchanged source and jar | [packfinder](docs/features/packfinder.md) |
+| `mod-src/packfinder/`, `mods/packfinder-1.0.0.jar` | Submodule of [packfinder](https://github.com/soldierdonkey/packfinder) at the template's commit, and the tracked jar | [packfinder](docs/features/packfinder.md) |
 | `datapacks/<pack_id>_core/` | Empty starter datapack with `pack.properties`, README, CHANGELOG | [core](docs/features/core.md) |
 | `resourcepacks/<pack_id>_assets/` | Empty in-house resource pack | [resource-packs](docs/features/resource-packs.md) |
 | `config/packfinder/resourcepack_order.json`, `defaultconfigs/` | Order file listing the assets pack, empty folder | [mod-configs](docs/features/mod-configs.md) |
 | `fetch.sh`, `mods.json`, `tools/fetch/` | Rust tool; cache and user agent renamed per pack. `mods.json` starts with packfinder only. | [fetch](docs/features/fetch.md) |
 | `run-pack.sh`, `tools/run_pack/` | Rust tool; listener port and env var renamed per pack | [run-pack](docs/features/run-pack.md) |
 | `publish.sh`, `python/publish/` | Unchanged apart from names | [mod-publishing](docs/features/mod-publishing.md) |
-| `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules`. A new pack has no submodules. | [submodules](docs/features/submodules.md) |
+| `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules` | [submodules](docs/features/submodules.md) |
 
 Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot, todos) and its pack-specific generators (`python/core/`, `python/structures/`, …), as well as `tools/guide_editor` and `tools/worldpainter`.
 
@@ -67,4 +69,6 @@ Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot
 
 ## Keeping it in step with Winterheart
 
-The tooling is a copy, not a link. When `tools/fetch`, `tools/run_pack`, `publish.sh`, `update-pointers.sh`, `mod-src/_template`, `mod-src/packfinder`, the `remote/` listener or `AGENTS.md` change in Winterheart, port the change here by hand, keeping the placeholders. To find what Winterheart still has that this template doesn't, grep the template for `winterheart`: it should only appear in the port-number and history notes.
+The tooling is a copy, not a link. When `tools/fetch`, `tools/run_pack`, `publish.sh`, `update-pointers.sh`, `mod-src/_template`, the `remote/` listener or `AGENTS.md` change in Winterheart, port the change here by hand, keeping the placeholders. To find what Winterheart still has that this template doesn't, grep the template for `winterheart`: it should only appear in the port-number and history notes.
+
+`mod-src/packfinder` is a submodule, so nothing is ported by hand. To move the template to its latest commit, run `git submodule update --remote mod-src/packfinder`, put a jar built from it in `mods/` (updating `mods.json` and the `1.0.0` file names if the version changed), and commit both.
