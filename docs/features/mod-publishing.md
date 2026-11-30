@@ -15,13 +15,30 @@
 ## How it works
 
 ```
-./publish.sh                                # every mod and pack
+./publish.sh                                # every mod and pack, except submodule mods
 ./publish.sh __PACK_ID__ __PACK_ID___core   # only these
 ```
 
 A name is a mod (`mod-src/<name>/`) or a pack folder with a `pack.properties` in `datapacks/` or `resourcepacks/`. Packs without that file, including third-party ones, are never touched. An unknown name stops the run before anything is built.
 
-It first stops if a [submodule](submodules.md) isn't checked out.
+### Submodule mods
+
+A [submodule](submodules.md) mod is built and uploaded only when named. Naming one that isn't checked out stops the run.
+
+A run with no names checks each checked-out submodule mod that has a `publishCurseForge` task. For each one with unpublished edits it ends with:
+
+```
+Submodule <mod_id> was updated. To publish it, run: ./publish.sh <mod_id>
+```
+
+Unpublished edits are differences between a baseline and the submodule's working tree, committed or not, including new untracked files. `*.md`, `.gitignore`, `.gitattributes` and the `mod_version` line don't count. The baseline is the version bump that follows an upload (step 5):
+
+- `HEAD`, while `mod_version` differs from the committed one;
+- otherwise the last commit that changed `mod_version` and no other counted file than `gradle.properties`.
+
+A mod with no such commit counts as never published, so it is always reported.
+
+### Steps
 
 1. If `JAVA_HOME` is unset, it uses Gradle's downloaded JDK 17 (`~/.gradle/jdks/*17*`). Failing that, it uses an installed JDK 21 (`/usr/libexec/java_home -v 21`). Gradle 8.8 can't compile build scripts on JDK 22+.
 2. For each mod, it clears `build/libs` and runs `./gradlew build` (plus `jarJar` if the mod's build uses `jarJar.enable()`). It deletes that mod's `mods/<mod_id>-<version>.jar` files and copies the new jar in as `mods/<mod_id>-<mod_version>.jar` (the `-all` build for jarJar mods).
@@ -49,9 +66,10 @@ A CurseForge project page, including its description, logo and license, is set u
 
 ## Gotchas
 
-- A version bump in a submodule mod is made in that mod's repo: commit it there, then see [submodules](submodules.md).
+- A version bump in a submodule mod is made in that mod's repo. Commit it there on its own, then see [submodules](submodules.md). A bump committed together with source changes isn't recognised as a publish, so the mod keeps being reported as updated.
+- The reverse also holds: a bump committed on its own by hand looks like a publish, and hides the edits before it. Bump by hand in the same commit as a source change.
 - Never commit the token. It is read only from the environment or the user-level `~/.gradle/gradle.properties`.
 - A new in-house pack is published only once it has a `pack.properties`; give it a `README.md` and `CHANGELOG.md` too.
 - Don't put a published pack zip in `datapacks/` or `resourcepacks/` next to its folder: both would load.
-- A run with no names rebuilds every mod, and uploads those with a project ID, including the shared [packfinder](packfinder.md#gotchas).
+- A run with no names rebuilds every mod that isn't a submodule.
 - Every mod build rewrites the jars in `mods/`. The contents stay the same, but zip timestamps differ, so git shows them as modified. Restore them (`git checkout -- mods/<jar>`) when the mod didn't actually change.

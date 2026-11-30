@@ -42,5 +42,5 @@ Edits apply on F3+T (resource packs) or `/reload` (datapacks).
 - A pack update that renames its file drops it to the unlisted group until the order file is updated. The log warns `[PackFinder] ... lists <name>, which is not a pack`.
 - `mods/packfinder-1.0.0.jar` is tracked in git (a `repo` entry in `mods.json`). Other packs share the source repo, so change the mod there and move this repo's pointer ([submodules](submodules.md#changing-a-submodule-mod)).
 - The submodule's `mod_version` is 1.0.1, ahead of the tracked 1.0.0 jar. The next build writes `packfinder-1.0.1.jar` in its place: then run `./fetch.sh --generate` ([fetch](fetch.md)). The tracked jar also predates the license change: it declares `All Rights Reserved`.
-- The submodule sets `curseforge_project_id`, so `./publish.sh` with a CurseForge token uploads packfinder to that project when run with no names ([mod-publishing](mod-publishing.md)).
+- The submodule sets `curseforge_project_id`, so `./publish.sh packfinder` with a CurseForge token uploads to that project, from any pack. A run with no names skips it ([mod-publishing](mod-publishing.md#submodule-mods)).
 - Its `build.gradle` lacks the mod template's `mod-src/` check, so a build in a clone elsewhere still writes to `../../mods`.

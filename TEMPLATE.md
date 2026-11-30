@@ -36,7 +36,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `config/packfinder/resourcepack_order.json`, `defaultconfigs/` | Order file listing the assets pack, empty folder | [mod-configs](docs/features/mod-configs.md) |
 | `fetch.sh`, `mods.json`, `tools/fetch/` | Rust tool; cache and user agent renamed per pack. `mods.json` starts with packfinder only. | [fetch](docs/features/fetch.md) |
 | `run-pack.sh`, `tools/run_pack/` | Rust tool; listener port and env var renamed per pack | [run-pack](docs/features/run-pack.md) |
-| `publish.sh`, `python/publish/` | Unchanged apart from names | [mod-publishing](docs/features/mod-publishing.md) |
+| `publish.sh`, `python/publish/` | Names changed. Unlike Winterheart, submodule mods are published only when named. | [mod-publishing](docs/features/mod-publishing.md) |
 | `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules` | [submodules](docs/features/submodules.md) |
 
 Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot, todos) and its pack-specific generators (`python/core/`, `python/structures/`, …), as well as `tools/guide_editor` and `tools/worldpainter`.
