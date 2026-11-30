@@ -2,7 +2,9 @@
 
 Skeleton for a new modpack development repository, based on the Winterheart repo's layout. `new-pack.sh` copies it into a CurseForge instance folder and fills in the placeholders. The result is a repo with the same rules, docs layout and tooling as Winterheart, with no pack content.
 
-This file and `new-pack.sh` stay here and are not copied. Everything else in this folder is the skeleton.
+This file, `new-pack.sh` and `restructure/` stay here and are not copied. Everything else in this folder is the skeleton.
+
+To move a modpack that already exists into this layout, follow [restructure/README.md](restructure/README.md).
 
 ## Create a pack
 

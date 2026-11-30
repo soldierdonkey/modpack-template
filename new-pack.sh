@@ -73,7 +73,8 @@ TODAY="$(date +%Y-%m-%d)"
 
 # The template's submodules, as "path url branch commit"
 SUBMODULES=()
-SKIP=(! -path './.git/*' ! -name .DS_Store ! -path ./new-pack.sh ! -path ./TEMPLATE.md ! -path ./.gitmodules)
+SKIP=(! -path './.git/*' ! -name .DS_Store ! -path ./new-pack.sh ! -path ./TEMPLATE.md ! -path './restructure/*'
+      ! -path ./.gitmodules)
 if [ -f "$HERE/.gitmodules" ]; then
   while read -r key path; do
     key="${key%.path}"
