@@ -1,11 +1,11 @@
 # mod-template
 
-Starting point for new custom __PACK_NAME__ mods (Forge 1.20.1, ForgeGradle 6), plus a script that stamps out a new mod from it. Add `--dev` for a dev-only mod (debug tooling that never ships). Ported from the Soulrend development instance's template via Winterheart.
+Starting point for new custom __PACK_NAME__ mods (Forge 1.20.1, ForgeGradle 6), plus a script that stamps out a new mod from it. Add `--dev` for a dev-only mod (debug tooling that never ships), or `--standalone` for a mod in its own repo. Ported from the Soulrend development instance's template via Winterheart.
 
 ## Files
 
 - `mod-src/_template/`: the template. It is not a buildable mod itself, because it contains `__MOD_*__` placeholders.
-- `mod-src/_template/new-mod.sh`: scaffolding script.
+- `mod-src/_template/new-mod.sh`: scaffolding script, including standalone repo creation.
 - `mod-src/_template/build.gradle`: ForgeGradle build. It includes the `copyJarToMods` task and a CurseForge block fenced by `// ---- CurseForge publishing` … `// ---- end CurseForge publishing ----`.
 - `mod-src/_template/gradle.properties`: versions (MC 1.20.1, Forge __FORGE_VERSION__) and mod metadata placeholders. Group `__GROUP__.<mod_id>`, author `__AUTHOR__`.
 - `mod-src/_template/settings.gradle`, `gradlew`, `gradlew.bat`, `gradle/wrapper/`: Gradle 8.8 wrapper.
@@ -21,9 +21,10 @@ Starting point for new custom __PACK_NAME__ mods (Forge 1.20.1, ForgeGradle 6), 
 cd mod-src
 ./_template/new-mod.sh __PACK_ID___foo "__PACK_NAME__: Foo" "One-line description."           # shipped mod
 ./_template/new-mod.sh __PACK_ID___debug "__PACK_NAME__: Debug" "Dev tools." --dev            # dev-only mod
+./_template/new-mod.sh foo "Foo" "One-line description." --standalone                  # own repo + submodule
 ```
 
-The script copies the template to `mod-src/<mod_id>/` and replaces:
+The script copies the template to `mod-src/<mod_id>/` (see [Standalone mods](#standalone-mods) for the difference there) and replaces:
 
 | Placeholder | Becomes |
 | --- | --- |
@@ -31,7 +32,7 @@ The script copies the template to `mod-src/<mod_id>/` and replaces:
 | `__MOD_CLASS__` | `mod_id` in CamelCase (`foo_bar` → `FooBar`) |
 | `__MOD_NAME__`, `__MOD_DESCRIPTION__` | The other two arguments |
 
-Then fill in the TODOs. If the mod id doesn't start with `__PACK_ID__`, add `!mods/<mod_id>-*.jar` to `.gitignore` (see [fetch](fetch.md)). `mod-src/*/build/`, `.gradle/`, `run/` and `bin/` are already gitignored. The `build` task copies the reobfuscated jar into `mods/`, replacing older `<mod_id>-*.jar` files. Build with JDK 17 or 21:
+Then fill in the TODOs. If the mod id doesn't start with `__PACK_ID__`, add `!mods/<mod_id>-*.jar` to `.gitignore` (see [fetch](fetch.md)). `mod-src/*/build/`, `.gradle/`, `run/` and `bin/` are already gitignored. The `build` task copies the reobfuscated jar into `mods/`, replacing older `<mod_id>-*.jar` files; the copy is skipped when the mod folder's parent isn't `mod-src/`. Build with JDK 17 or 21:
 
 ```sh
 cd mod-src/<mod_id> && JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home ./gradlew build
@@ -61,12 +62,31 @@ Checklist for every dev-only mod:
 3. Guard client code with `FMLEnvironment.dist == Dist.CLIENT` and use client commands, so nothing runs on a server.
 4. Don't give it a CurseForge project. If it ever needs to ship, create a normal mod from the template instead of removing the banner.
 
+### Standalone mods
+
+`--standalone` creates a mod in its own GitHub repo, mounted here as a [submodule](submodules.md). The mod must meet the [submodule criteria](submodules.md#criteria).
+
+```
+new-mod.sh <mod_id> "<Mod Name>" "<description>" --standalone [--private] [--dev]
+```
+
+1. Checks, before creating anything: the id isn't `__PACK_ID__` and doesn't start with `__PACK_ID___`; the instance root is a git repo; `.gitmodules` has no unstaged changes; git has no tracked files or leftover submodule at `mod-src/<mod_id>`; `gh` is logged in; the account has no repo named `<mod_id>`.
+2. Warns that a new repository will be created, shows its URL, visibility and the criteria, and waits for `y`. Anything else creates nothing. Without an interactive terminal it stops; there is no flag to skip this.
+3. Scaffolds in a temporary folder. The README drops the __PACK_NAME__ wording, and the mod gets its own `.gitignore` and `.gitattributes`.
+4. Commits, creates `<gh account>/<mod_id>` (public unless `--private`), pushes `main`, and adds it as a submodule at `mod-src/<mod_id>`.
+5. Adds `!mods/<mod_id>-*.jar` to `.gitignore`.
+
+Nothing is committed in this repo; `.gitmodules` and the submodule are staged. If a step fails after the repo was created, the script keeps the temporary folder and prints how to finish or undo.
+
+No `LICENSE` file is added: `mod_license` stays `All Rights Reserved` until you change it.
+
 ## Config / tunables
 
 | Key | File | Default | Effect |
 | --- | --- | --- | --- |
 | `mod_id`, `mod_name`, `mod_version`, `mod_description` | `mod-src/<mod_id>/gradle.properties` | set by `new-mod.sh` | Metadata expanded into `mods.toml` and `pack.mcmeta` |
 | `forge_version`, `minecraft_version` | `mod-src/<mod_id>/gradle.properties` | __FORGE_VERSION__ / 1.20.1 | Keep in step with the instance (`minecraftinstance.json`) |
+| `--private` | command line, with `--standalone` | off (public) | Visibility of the new repo |
 | `curseforge_project_id` | `mod-src/<mod_id>/gradle.properties` | empty | Required before `publishCurseForge`; see [mod-publishing](mod-publishing.md). Not present with `--dev`. |
 
 ## Changes
@@ -75,6 +95,7 @@ Checklist for every dev-only mod:
 
 ## Gotchas
 
+- `--standalone` refuses to run in the unfilled modpack template, where `__PACK_ID__` has no value yet.
 - The template itself isn't a buildable project (it has placeholders in paths and files). Always scaffold first.
 - Gradle 8.8 needs JDK 17 or 21. A newer default JDK fails with `Unsupported class file major version`. Set `JAVA_HOME`.
 - A new mod is a new feature. Add `docs/features/<feature-name>.md`, a row in [feature-map.md](../feature-map.md), a row in the index in [docs/README.md](../README.md), and a CHANGELOG line if the change is player-visible.

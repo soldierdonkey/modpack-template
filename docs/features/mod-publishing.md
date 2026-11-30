@@ -21,6 +21,8 @@
 
 A name is a mod (`mod-src/<name>/`) or a pack folder with a `pack.properties` in `datapacks/` or `resourcepacks/`. Packs without that file, including third-party ones, are never touched. An unknown name stops the run before anything is built.
 
+It first stops if a [submodule](submodules.md) isn't checked out.
+
 1. If `JAVA_HOME` is unset, it uses Gradle's downloaded JDK 17 (`~/.gradle/jdks/*17*`). Failing that, it uses an installed JDK 21 (`/usr/libexec/java_home -v 21`). Gradle 8.8 can't compile build scripts on JDK 22+.
 2. For each mod, it clears `build/libs` and runs `./gradlew build` (plus `jarJar` if the mod's build uses `jarJar.enable()`). It deletes that mod's `mods/<mod_id>-<version>.jar` files and copies the new jar in as `mods/<mod_id>-<mod_version>.jar` (the `-all` build for jarJar mods).
 3. For each pack, it runs `packZip` through the mod template's Gradle wrapper, writing `python/publish/build/libs/<pack>-<pack_version>.zip` with `pack.mcmeta` at the root. `pack.properties`, `CHANGELOG.md` and `.DS_Store` are left out. The instance keeps using the folder.
@@ -47,6 +49,7 @@ A CurseForge project page, including its description, logo and license, is set u
 
 ## Gotchas
 
+- A version bump in a submodule mod is made in that mod's repo: commit it there, then see [submodules](submodules.md).
 - Never commit the token. It is read only from the environment or the user-level `~/.gradle/gradle.properties`.
 - A new in-house pack is published only once it has a `pack.properties`; give it a `README.md` and `CHANGELOG.md` too.
 - Don't put a published pack zip in `datapacks/` or `resourcepacks/` next to its folder: both would load.

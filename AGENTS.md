@@ -14,7 +14,7 @@ Rules for contributors working in this repo. For the project layout see [README.
    - Use exact IDs in docs (`__PACK_ID__:example`, `datapacks/__PACK_ID___core`), not paraphrases.
    - Use the same term for the same thing. Grep for old usages before renaming anything.
    - Put each fact in one place and link to it.
-5. **Keep commits small.** One logical change per commit, staging only the intended files (`git add <paths>`, never `git add -A`). Prefix the message with the feature name: `core: log the pack version on load`. For repo-wide files with no feature, use the file name: `readme:`, `agents:`. Docs go in the same commit as the change they describe.
+5. **Keep commits small.** One logical change per commit, staging only the intended files (`git add <paths>`, never `git add -A`). Prefix the message with the feature name: `core: log the pack version on load`. For repo-wide files with no feature, use the file name: `readme:`, `agents:`. Docs go in the same commit as the change they describe. [Submodule mods](docs/features/submodules.md) differ: see **Conventions**.
 6. **Update the changelog.** For every player-visible change, add a line to the topmost (unreleased) section of [CHANGELOG.md](CHANGELOG.md) under the matching heading, starting with the feature name.
 7. **Smoke-test load-time changes headlessly.** Run `./run-pack.sh --headless --world "<save>"` after any change that:
    - alters control flow in a __PACK_NAME__ mod (`mod-src/`),
@@ -37,13 +37,16 @@ Rules for contributors working in this repo. For the project layout see [README.
 
 - Commit directly to `main` unless asked otherwise. Don't push unless the user asks.
 - Don't edit untracked or generated files (logs, saves, `minecraftinstance.json`).
+- A mod may have its own repo, mounted as a git submodule, only if it meets the [submodule criteria](docs/features/submodules.md#criteria): no dependency on a core mod specific to this modpack, and use cases outside it. Submodule mods skip the `__PACK_ID___` prefix.
+- Mods listed in `.gitmodules` are committed in two steps: commit in the mod's folder first, then stage the docs and changelog here and run `./update-pointers.sh`, so pointer, jar and docs land in one commit. That needs the mod commit pushed: `--push` counts as pushing, so ask first.
+- `new-mod.sh --standalone` creates a GitHub repo and pushes to it: ask first. Its confirmation needs an interactive terminal, so have the user run it.
 - Binary mod or resource pack changes: note the file name and version in the feature doc and CHANGELOG.
 - Third-party jars in `mods/` and zips in `resourcepacks/` are not tracked. After adding, updating or removing a mod or resource pack, run `./fetch.sh --generate` and commit `mods.json`. See [docs/features/fetch.md](docs/features/fetch.md).
 - **Where things go:**
   - Datapack data (recipes as JSON, tags, worldgen, structures, loot tables, mod data files) goes in a pack `datapacks/__PACK_ID___<area>/`; [packfinder](docs/features/packfinder.md) loads everything in that folder. Tuning that a __PACK_NAME__ mod reads lives there too (JSON re-read on `/reload`).
   - Logic and registrations go in a __PACK_NAME__ mod, never a script. Item and mob effect textures/models/lang go in the mod's `src/main/resources/assets/`; assets that tools write (generated models and textures) go in `resourcepacks/__PACK_ID___assets/`.
   - An in-house pack has a `README.md`, `CHANGELOG.md` and `pack.properties` in its root so `./publish.sh` can upload it ([mod-publishing](docs/features/mod-publishing.md)).
-  - Our own mods go in `mod-src/<mod_id>/`. Start new ones from `mod-src/_template/new-mod.sh`.
+  - Our own mods go in `mod-src/<mod_id>/`. Start new ones from `mod-src/_template/new-mod.sh` (`--standalone` for a [submodule](docs/features/submodules.md)).
   - Python/shell generators and helper scripts go in `python/<area>/`. Rust apps go in `tools/<name>/`.
 - Run scripts and tools from the instance root unless their docs say otherwise.
 

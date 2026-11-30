@@ -18,6 +18,7 @@ One row per feature. Name = doc filename = CHANGELOG/commit prefix. Paths and de
 | mod-template | [features/mod-template.md](features/mod-template.md) | `mod-src/_template/` |
 | packfinder | [features/packfinder.md](features/packfinder.md) | `mod-src/packfinder/`, `config/packfinder/` |
 | mod-publishing | [features/mod-publishing.md](features/mod-publishing.md) | `publish.sh`, `python/publish/`, `*/pack.properties` |
+| submodules | [features/submodules.md](features/submodules.md) | `.gitmodules`, `update-pointers.sh` |
 | fetch | [features/fetch.md](features/fetch.md) | `fetch.sh`, `mods.json`, `tools/fetch/` |
 | run-pack | [features/run-pack.md](features/run-pack.md) | `run-pack.sh`, `tools/run_pack/`, `mod-src/__PACK_ID__/.../remote/` |
 | resource-packs | [features/resource-packs.md](features/resource-packs.md) | `resourcepacks/` |

@@ -6,7 +6,7 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 
 | Path | What it is |
 | --- | --- |
-| `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder`. New mods start from `mod-src/_template/new-mod.sh`. Built jars go to `mods/`. |
+| `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder`. New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
 | `config/`, `defaultconfigs/` | Mod configs, and server config defaults copied into new worlds. |
 | `datapacks/`, `resourcepacks/` | Every pack here is always loaded, by [packfinder](docs/features/packfinder.md) (priority in `config/packfinder/`). All custom data lives in `datapacks/__PACK_ID___*`. |
 | `python/` | Helper and generator scripts, one folder per area (`publish/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |
@@ -14,6 +14,7 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 | `run-pack.sh` | Launch the instance from the shell, headless smoke tests, commands in the running world. See [docs/features/run-pack.md](docs/features/run-pack.md). |
 | `fetch.sh`, `mods.json` | Mod and resource pack manifest, and the script that downloads and verifies `mods/` and `resourcepacks/` from it. See [docs/features/fetch.md](docs/features/fetch.md). |
 | `publish.sh` | Build and upload our mods and packs to CurseForge. See [docs/features/mod-publishing.md](docs/features/mod-publishing.md). |
+| `update-pointers.sh`, `.gitmodules` | Record new commits of submodule mods. See [docs/features/submodules.md](docs/features/submodules.md). |
 | `mods/`, `resourcepacks/` | Shipped binaries. In `mods/`, only our own and a few third-party jars are tracked; the rest are fetched. |
 | `docs/` | Contributor/backend docs. See [docs/README.md](docs/README.md). |
 | `CHANGELOG.md` | Release notes, newest first. |
@@ -25,7 +26,7 @@ Not tracked (see [.gitignore](.gitignore)): worlds, logs, crash dumps, launcher 
 
 ## Getting started
 
-1. Clone the repo into a CurseForge instance folder (the repo root is the instance root).
+1. Clone the repo with its submodules (`git clone --recurse-submodules`) into a CurseForge instance folder (the repo root is the instance root). Then run the [one-time git setup](docs/features/submodules.md#setting-up-a-clone).
 2. Run `./fetch.sh` to download the mods and resource packs (needs [Rust](https://rustup.rs); it walks you through the few manual downloads). Run it again after a pull that changes `mods.json`.
 3. Launch the instance with Forge __FORGE_VERSION__ on Minecraft 1.20.1.
 4. Edit configs, datapacks or resource packs, then reload (`/reload` for datapacks, F3+T for resource packs) and test. Mod code changes need a rebuild (below) and a restart.

@@ -69,7 +69,7 @@ A differing file, or one that is no longer listed but matches what the tool reco
 
 ## Gotchas
 
-- A new own mod whose id doesn't start with `__PACK_ID__` needs its own `!mods/<id>-*.jar` line in `.gitignore`.
+- A new own mod whose id doesn't start with `__PACK_ID__` needs its own `!mods/<id>-*.jar` line in `.gitignore`. `new-mod.sh --standalone` adds it ([mod-template](mod-template.md#standalone-mods)).
 - Nothing runs this automatically (not `run-pack.sh`, not a git hook, not the CurseForge app).
 - The first removal of an old jar needs a previous fetch run on that machine; before that it is only reported as unlisted.
 - Shader packs are not covered.

@@ -13,7 +13,8 @@ Paths are repo-relative. `DP/` = `datapacks/`. Logic lives in the __PACK_NAME__ 
 | Feature | Source in repo | Jar | Hooked from |
 | --- | --- | --- | --- |
 | core | `mod-src/__PACK_ID__/` (Java, Gradle, own README/CHANGELOG). Shared code and run-pack's command listener (`remote/`). Other mods and datapacks build on it. | `mods/__PACK_ID__-1.0.0.jar` | none (loaded by Forge) |
-| mod-template | `mod-src/_template/` (placeholders + `new-mod.sh`; scaffolds a mod, `--dev` for a dev-only one). Not a mod itself, no jar. | none | none |
+| mod-template | `mod-src/_template/` (placeholders + `new-mod.sh`; scaffolds a mod, `--dev` for a dev-only one, `--standalone` for one in its own repo). Not a mod itself, no jar. | none | none |
+| submodules | `.gitmodules`, `update-pointers.sh`. Mods with their own repos, mounted under `mod-src/`. Not a mod, no jar. | none | none |
 | packfinder | `mod-src/packfinder/` (Java). Loads every pack in `resourcepacks/` and `datapacks/`. | `mods/packfinder-1.0.0.jar` | none (loaded by Forge); order in `config/packfinder/` |
 | mod-publishing | `publish.sh` (builds and uploads every `mod-src/` mod and in-house pack with a `curseforge_project_id`), `python/publish/` (zips packs), `pack.properties`, `README.md` and `CHANGELOG.md` in each `__PACK_ID___*` pack. Not a mod, no jar. | none | `curseforge_project_id` in `mod-src/<mod>/gradle.properties` and `<pack>/pack.properties` |
 

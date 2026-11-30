@@ -11,6 +11,11 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")" && pwd)"
 cd "$root"
 
+# An unchecked-out submodule is an empty folder: its mod would fail to build.
+if git submodule status 2>/dev/null | grep -q '^-'; then
+    echo "Some submodules aren't checked out. Run: git submodule update --init" >&2; exit 1
+fi
+
 token=no
 if [ -n "${CURSEFORGE_TOKEN:-}" ] || grep -qs '^curseforge_token=.' ~/.gradle/gradle.properties; then token=yes; fi
 # Gradle 8.8 can't compile build scripts on newer system JDKs (22+). When JAVA_HOME is unset, use the toolchain

@@ -35,6 +35,7 @@ This file and `new-pack.sh` stay here and are not copied. Everything else in thi
 | `fetch.sh`, `mods.json`, `tools/fetch/` | Rust tool; cache and user agent renamed per pack. `mods.json` starts with packfinder only. | [fetch](docs/features/fetch.md) |
 | `run-pack.sh`, `tools/run_pack/` | Rust tool; listener port and env var renamed per pack | [run-pack](docs/features/run-pack.md) |
 | `publish.sh`, `python/publish/` | Unchanged apart from names | [mod-publishing](docs/features/mod-publishing.md) |
+| `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules`. A new pack has no submodules. | [submodules](docs/features/submodules.md) |
 
 Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot, todos) and its pack-specific generators (`python/core/`, `python/structures/`, …), as well as `tools/guide_editor` and `tools/worldpainter`.
 
@@ -66,4 +67,4 @@ Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot
 
 ## Keeping it in step with Winterheart
 
-The tooling is a copy, not a link. When `tools/fetch`, `tools/run_pack`, `publish.sh`, `mod-src/_template`, `mod-src/packfinder`, the `remote/` listener or `AGENTS.md` change in Winterheart, port the change here by hand, keeping the placeholders. To find what Winterheart still has that this template doesn't, grep the template for `winterheart`: it should only appear in the port-number and history notes.
+The tooling is a copy, not a link. When `tools/fetch`, `tools/run_pack`, `publish.sh`, `update-pointers.sh`, `mod-src/_template`, `mod-src/packfinder`, the `remote/` listener or `AGENTS.md` change in Winterheart, port the change here by hand, keeping the placeholders. To find what Winterheart still has that this template doesn't, grep the template for `winterheart`: it should only appear in the port-number and history notes.
