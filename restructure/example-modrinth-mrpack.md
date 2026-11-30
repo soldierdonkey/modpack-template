@@ -71,7 +71,7 @@ No collisions. It ran `git init` and added the packfinder submodule.
 
 ## 4. Seed the manifest
 
-`./fetch.sh --generate` normally learns sources from the CurseForge launcher, which knows nothing about unpacked files. It then asks Modrinth by SHA-1. Run straight away, that failed for 15 jars: the 14 bundled ones, and `ruok-forge_1.20.1_Pre-Release_6-1.7.4.jar`. That jar is in the index with a working URL, but Modrinth's hash lookup returned nothing for it.
+`./fetch.sh --generate` normally learns sources from the CurseForge launcher, which knows nothing about unpacked files. It then asks Modrinth by SHA-1. Run straight away, that failed for 15 jars: the 14 bundled ones, and `ruok-forge_1.20.1_Pre-Release_6-1.7.4.jar`. That jar is in the index with a working URL, but Modrinth's public API returns 404 for its project (removed or hidden), so the hash lookup is empty. The CDN still serves the file ([fetch gotchas](../docs/features/fetch.md#gotchas)).
 
 The index already holds what the manifest needs, so copy it in first:
 
