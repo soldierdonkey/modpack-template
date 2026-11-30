@@ -31,7 +31,7 @@ The 32 indexed files are 31 mods and one shader pack. Dependencies: Minecraft 1.
 | --- | --- |
 | Pack ID | `keo` |
 | The `.mrpack` itself | Keep outside the repo |
-| Shader pack | Add `shaderpacks/*.zip` to `.gitignore`; players download it themselves |
+| Shader pack | Not committed (the template ignores `shaderpacks/*.zip`); players download it themselves |
 | `options.txt`, `config/oculus.properties` | Left ignored in the rehearsal. To ship these defaults, track them with `!` lines or use a default-options mod. |
 | Bundled jars | Get each from its original source; don't commit them |
 
@@ -114,14 +114,7 @@ The real pack's manifest must list all 47 jars. `./fetch.sh --check` can't pass 
 
 ## 6. Ignore rules and docs
 
-Added to the new `.gitignore`:
-
-```gitignore
-# ---- Shader packs: not covered by fetch ----
-shaderpacks/*.zip
-```
-
-`git check-ignore` confirmed that the template already leaves out `local/`, both user caches, `options.txt`, and `config/fml.toml`, `config/oculus.properties` and `config/embeddium-fingerprint.json`. `icon.png` and the shader pack's `.zip.txt` settings file are not ignored: keep or delete them.
+`git check-ignore` confirmed that the new `.gitignore` leaves out the shader pack's zip, `local/`, both user caches, `options.txt`, and `config/fml.toml`, `config/oculus.properties` and `config/embeddium-fingerprint.json`. `icon.png` and the shader pack's `.zip.txt` settings file are not ignored: keep or delete them. (The template didn't ignore shader zips at the time of the rehearsal, which added that line by hand.)
 
 Not done in the rehearsal: reading through the other configs for runtime files, filling in the docs (step 6 of the workflow), and the first commit.
 

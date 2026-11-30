@@ -7,7 +7,7 @@
 # ---- Launcher-managed / per-player ----
 .curseclient
 /minecraftinstance.json
-options.txt
+/options.txt
 usercache.json
 usernamecache.json
 /keybinding presets/
@@ -48,6 +48,9 @@ mods/*.jar
 
 # ---- Resource packs: fetched by ./fetch.sh from mods.json ----
 resourcepacks/*.zip
+
+# ---- Shader packs: not covered by fetch, each player downloads them ----
+shaderpacks/*.zip
 
 # ---- Mods not shipped with the pack ----
 

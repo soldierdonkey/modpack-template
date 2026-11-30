@@ -63,8 +63,8 @@ grep -rn "<folder you plan to move>" kubejs config python tools    # who reads i
 | KubeJS or CraftTweaker scripts | Stay where the mod reads them | The template wants logic in mods. Write down the exception and add a todo. |
 | Settings in `config/`, `defaultconfigs/` | Stay, tracked | |
 | Worlds, logs, crash reports, screenshots, caches, launcher files, per-player files | Untracked | Covered by the template's `.gitignore`. |
-| Shader packs | Untracked | fetch doesn't cover them and the template's `.gitignore` doesn't list them: add `shaderpacks/*.zip`. |
-| Player defaults (`options.txt`, `config/oculus.properties`) | Decide | The template ignores both, so a shipped default would be lost. |
+| Shader packs | Untracked | The template ignores `shaderpacks/*.zip`. fetch doesn't cover them, so players download them. |
+| Player defaults (root `options.txt`, `config/oculus.properties`) | Decide | The template ignores both, so a shipped default would be lost. |
 
 Decide these with the pack's owner before step 2:
 
@@ -125,7 +125,7 @@ Put jars that must not ship under `# ---- Mods not shipped with the pack ----`, 
    1. Install the same version through the CurseForge app.
    2. Add a `manual` entry (`file`, `sha1`, `size`, `page`) by hand ([sources](../docs/features/fetch.md#sources)).
    3. Add a `repo` entry and a `!mods/<file>` line in `.gitignore`, **only if the license allows redistribution**, with a row in `THIRD_PARTY_NOTICES.md`.
-3. List what is tracked but now ignored, and **read the list**. A broad pattern can catch a real setting (the template's `options.txt` also matches `config/fancymenu/options.txt`).
+3. List what is tracked but now ignored, and **read the list**. A pattern without a leading `/` matches at any depth, so it can catch a real setting: `options.txt` would also match `config/fancymenu/options.txt`.
 
    ```sh
    git ls-files -ci --exclude-standard

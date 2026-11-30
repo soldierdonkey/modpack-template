@@ -107,7 +107,7 @@ mods: 31 files (29 curseforge, 1 modrinth, 0 manual, 1 repo)
 
 Entity Culling's author opts out of third-party CurseForge downloads; Modrinth had the same file. (This first run was before the core mod was built.)
 
-`git ls-files -ci --exclude-standard` then listed 202 files. One of them was wrong: `config/fancymenu/options.txt` is a real setting, caught by the template's `options.txt` pattern. The fix was to anchor the pattern in MinTech's `.gitignore`:
+`git ls-files -ci --exclude-standard` then listed 202 files. One of them was wrong: `config/fancymenu/options.txt` is a real setting, caught by an `options.txt` pattern that matched at any depth. The template had that pattern at the time and now anchors it. The fix in the rehearsal:
 
 ```diff
 -options.txt
