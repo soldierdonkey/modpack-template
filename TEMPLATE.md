@@ -32,7 +32,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `docs/` | `README.md` (feature index), `feature-map.md`, `data-map.md`, `TODO.md`, `_template.md`, `todo/`, `audits/`, and the feature docs listed in this table | |
 | `mod-src/_template/` | Mod template + `new-mod.sh`, with group, author and pack name filled in | [mod-template](docs/features/mod-template.md) |
 | `mod-src/<pack_id>/` | New core mod: scaffolded with `new-mod.sh`, plus run-pack's command listener (`remote/`) | [core](docs/features/core.md) |
-| `mod-src/packfinder/`, `mods/packfinder-1.1.0.jar` | Submodule of [packfinder](https://github.com/soldierdonkey/packfinder) at the template's commit, and the tracked jar | [packfinder](docs/features/packfinder.md) |
+| `mod-src/packfinder/`, `mods/packfinder-1.2.0.jar` | Submodule of [packfinder](https://github.com/soldierdonkey/packfinder) at the template's commit, and the tracked jar | [packfinder](docs/features/packfinder.md) |
 | `datapacks/<pack_id>_core/` | Empty starter datapack with `pack.properties`, README, CHANGELOG | [core](docs/features/core.md) |
 | `resourcepacks/<pack_id>_assets/` | Empty in-house resource pack | [resource-packs](docs/features/resource-packs.md) |
 | `config/packfinder/resourcepack_order.json`, `defaultconfigs/` | Order file listing the assets pack, empty folder | [mod-configs](docs/features/mod-configs.md) |

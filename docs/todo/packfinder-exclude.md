@@ -4,7 +4,7 @@ Let an order file name packs that packfinder must leave alone. Some mods write a
 
 - **Feature:** `packfinder` ([doc](../features/packfinder.md))
 - **Added:** 2026-12-11
-- **Progress:** 0/6 (keep in sync with the row in [../TODO.md](../TODO.md))
+- **Progress:** 4/6 (keep in sync with the row in [../TODO.md](../TODO.md))
 
 ## Decisions
 
@@ -29,10 +29,10 @@ Example:
 
 ## Steps
 
-- [ ] Implement: `OrderFile` (reads `loadOrder` and `exclude`), `FolderPacks` skips excluded files during discovery and warns about excluded names in `loadOrder`
-- [ ] Unit tests for `OrderFile`: no `exclude` key, both keys, an excluded name in `loadOrder`, a malformed file
-- [ ] Build 1.2.0; update the submodule's `README.md` (Configuration) and `CHANGELOG.md`
-- [ ] Game test in a real instance: an excluded resource pack is missing from `Reloading ResourceManager:` but offered by vanilla as `file/<name>`, an excluded datapack is missing from `/datapack list`, and anchors still work. Rule 7 headless test
+- [x] Implement: `OrderFile` (reads `loadOrder` and `exclude`), `FolderPacks` skips excluded files during discovery and warns about excluded names in `loadOrder`
+- [x] Unit tests for `OrderFile`: no `exclude` key, both keys, an excluded name in `loadOrder`, a malformed file
+- [x] Build 1.2.0; update the submodule's `README.md` (Configuration) and `CHANGELOG.md`
+- [x] Game test in a real instance: an excluded resource pack is missing from `Reloading ResourceManager:` but offered by vanilla as `file/<name>`, an excluded datapack is missing from `/datapack list`, and anchors still work. Rule 7 headless test
 - [ ] Commit in `mod-src/packfinder`; here, replace the jar with `mods/packfinder-1.2.0.jar`, update `mods.json`, `docs/features/packfinder.md`, `docs/feature-map.md`, `TEMPLATE.md`, then `./update-pointers.sh --push packfinder`
 - [ ] Release to CurseForge with `./publish.sh packfinder`, then close this todo
 
@@ -55,3 +55,4 @@ Example:
 Decisions, open questions, dead ends. Newest at the bottom, dated.
 
 - 2026-12-11: Considered an exclude list, disabling the mods' pack generation in their configs, and accepting the packs. Soulrend chose the list: Furnish has no setting, and excluded resource packs fall back to vanilla's optional list, so players keep the choice they have without packfinder.
+- 2026-12-11: Steps 1-4 done (packfinder commit c891766). Game test in the Soulrend instance with Paxi taken out (its mixin skips packfinder's ordering): the log line named the three skipped resource packs, all three were still available as `file/` packs, `pf_test_excluded` was neither enabled nor available, and anchors still placed packs below `lithostitched/breaks_seed_parity` and `fabric`. Joined in 59 s.
