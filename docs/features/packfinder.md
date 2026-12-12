@@ -50,7 +50,7 @@ Edits apply on F3+T (resource packs) or `/reload` (datapacks).
 
 - __DATE__: Created from the modpack template, with packfinder 1.2.0. Not yet tested in this instance.
 - 1.1.0 (template, 2026-12-11): anchors in the order files. Tested in the Soulrend instance with Paxi taken out: datapacks anchored below `lithostitched/breaks_seed_parity` and `soulrend_core_generated` and resource packs anchored below `fabric` landed directly below them; a missing anchor fell through to the next group. 10 JUnit tests. Published to CurseForge (project 1838668); published as 1.1.0.
-- 1.2.0 (template, 2026-12-11): `exclude` in the order files; `loadOrder` is optional. Tested in the Soulrend instance with Paxi taken out: Quark's and Furnish's zips were skipped and still offered as `file/` packs, an excluded datapack didn't load, anchors still worked. 15 JUnit tests.
+- 1.2.0 (template, 2026-12-11): `exclude` in the order files; `loadOrder` is optional. Tested in the Soulrend instance with Paxi taken out: Quark's and Furnish's zips were skipped and still offered as `file/` packs, an excluded datapack didn't load, anchors still worked. 15 JUnit tests. Published to CurseForge (project 1838668); the submodule's `mod_version` is now 1.2.1 for the next build.
 
 ## Gotchas
 
