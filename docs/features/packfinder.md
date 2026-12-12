@@ -45,7 +45,7 @@ Edits apply on F3+T (resource packs) or `/reload` (datapacks).
 ## Changes
 
 - __DATE__: Created from the modpack template, with packfinder 1.1.0. Not yet tested in this instance.
-- 1.1.0 (template, 2026-12-11): anchors in the order files. Tested in the Soulrend instance with Paxi taken out: datapacks anchored below `lithostitched/breaks_seed_parity` and `soulrend_core_generated` and resource packs anchored below `fabric` landed directly below them; a missing anchor fell through to the next group. 10 JUnit tests.
+- 1.1.0 (template, 2026-12-11): anchors in the order files. Tested in the Soulrend instance with Paxi taken out: datapacks anchored below `lithostitched/breaks_seed_parity` and `soulrend_core_generated` and resource packs anchored below `fabric` landed directly below them; a missing anchor fell through to the next group. 10 JUnit tests. Published to CurseForge (project 1838668); the submodule's `mod_version` is now 1.1.1 for the next build.
 
 ## Gotchas
 
