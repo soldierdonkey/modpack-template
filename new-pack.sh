@@ -73,8 +73,8 @@ TODAY="$(date +%Y-%m-%d)"
 
 # The template's submodules, as "path url branch commit"
 SUBMODULES=()
-SKIP=(! -path './.git/*' ! -name .DS_Store ! -path ./new-pack.sh ! -path ./TEMPLATE.md ! -path './restructure/*'
-      ! -path ./.gitmodules)
+# Tracked paths the template keeps to itself, as a grep -E pattern (submodules are added below)
+EXCLUDE='^(new-pack\.sh|TEMPLATE\.md|\.gitmodules|restructure/.*)$|(^|/)\.DS_Store$|^\.git/'
 if [ -f "$HERE/.gitmodules" ]; then
   while read -r key path; do
     key="${key%.path}"
@@ -83,12 +83,32 @@ if [ -f "$HERE/.gitmodules" ]; then
     commit="$(git -C "$HERE" ls-files -s -- "$path" 2>/dev/null | awk '$1 == "160000" {print $2}' || true)"
     [ -n "$commit" ] || { echo "No recorded commit for the submodule $path: the template must be a git clone" >&2; exit 1; }
     SUBMODULES+=("$path $url $branch $commit")
-    SKIP+=(! -path "./$path/*")
   done < <(git config -f "$HERE/.gitmodules" --get-regexp '\.path$')
 fi
 
-# Files to copy: everything except the template's own files and submodules
-FILES="$(cd "$HERE" && find . -type f "${SKIP[@]}" | sed 's|^\./||' | sort)"
+# Files to copy: the files git tracks, minus the template's own files and submodules. Untracked and ignored
+# files (build output, editor files, a stray world) are never copied. Tracked files that .gitignore also
+# matches (mods/packfinder-*.jar) are included. Gitlinks (mode 160000, the submodules) and symlinks are left out.
+git -C "$HERE" rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  [ "$(git -C "$HERE" rev-parse --show-toplevel)" = "$(cd "$HERE" && pwd -P)" ] ||
+  { echo "$HERE is not the root of a git work tree: the template must be a git clone" >&2; exit 1; }
+if [ -n "$(git -C "$HERE" status --porcelain --untracked-files=no)" ]; then
+  echo "Warning: the template has uncommitted changes to tracked files; copying the working-copy content." >&2
+fi
+FILES=""
+MISSING=()
+while IFS= read -r f; do
+  [[ "$f" =~ $EXCLUDE ]] && continue
+  # A tracked file that was deleted in the working copy can't be copied. Skip it with a warning, so a
+  # half-finished edit to the template can still be tried out.
+  if [ ! -f "$HERE/$f" ]; then MISSING+=("$f"); continue; fi
+  FILES+="$f"$'\n'
+done < <(git -c core.quotepath=off -C "$HERE" ls-files -s | awk -F'\t' '{split($1, a, " "); if (a[1] == "100644" || a[1] == "100755") print $2}')
+FILES="$(printf '%s' "$FILES" | sort)"
+if [ ${#MISSING[@]} -gt 0 ]; then
+  echo "Warning: tracked files missing from the working copy are not copied:" >&2
+  printf '  %s\n' "${MISSING[@]}" >&2
+fi
 
 # Where each file lands once placeholders in its path are filled; refuse to overwrite anything
 dest_path() {

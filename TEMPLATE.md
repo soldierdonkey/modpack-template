@@ -2,7 +2,7 @@
 
 Skeleton for a new modpack development repository, based on the Winterheart repo's layout. `new-pack.sh` copies it into a CurseForge instance folder and fills in the placeholders. The result is a repo with the same rules, docs layout and tooling as Winterheart, with no pack content.
 
-This file, `new-pack.sh` and `restructure/` stay here and are not copied. Everything else in this folder is the skeleton.
+This file, `new-pack.sh` and `restructure/` stay here and are not copied. Everything else that git tracks in this folder is the skeleton.
 
 To move a modpack that already exists into this layout, follow [restructure/README.md](restructure/README.md).
 
@@ -18,6 +18,8 @@ To move a modpack that already exists into this layout, follow [restructure/READ
 3. Follow the steps it prints: build the core mod, run `./fetch.sh --generate`, run a headless smoke test, fill in the TODOs, and commit.
 
 `./new-pack.sh --help` lists the options (`--author`, `--group`, `--forge`, `--rcon-port`, `--no-git`, `--force-version`). The script refuses to start if the target is already a git repo or if any skeleton file already exists there, so it never overwrites anything.
+
+The script copies only the files git tracks (`git ls-files`), so untracked and ignored leftovers such as `tools/fetch/target/`, Gradle `build/` folders or editor files are never copied, while tracked files that `.gitignore` also matches (`mods/packfinder-*.jar`) are. It warns if tracked files have uncommitted changes and copies their working-copy content, so template edits can be tried before they are committed. A tracked file deleted in the working copy is skipped with a warning.
 
 Submodules are not copied as files. The script adds each one to the new pack from its own repo, at the commit the template records, and stages it. It checks that it can fetch them before copying anything, so it needs network access, and this folder must be a git clone (it doesn't need its own submodules checked out). With `--no-git` it leaves them out and prints the commands to add them.
 
