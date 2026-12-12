@@ -64,6 +64,7 @@ It makes one commit here containing the moved pointers, each moved mod's changed
 - The message is the mod commit's message. `-m` is required for a new submodule, when several submodules moved, or when one moved by several commits.
 - It stops, before changing anything, if a submodule commit isn't on its remote (`--push` pushes it to the branch in `.gitmodules`), is behind that branch, or doesn't contain the recorded commit. The last case usually means a pull without `git submodule update`.
 - It warns about uncommitted changes in a submodule (not included) and about an unchanged jar.
+- It stages everything before it pushes, so a failure to stage pushes nothing. The old jar of a version bump may already be staged as deleted.
 - `--dry-run` shows the commit's contents and pushes and commits nothing. It does fetch in the submodules.
 - A newly added submodule counts as moved until it is committed here.
 
@@ -99,6 +100,7 @@ Then:
 ## Changes
 
 - __DATE__: Created from the modpack template. Not yet tested in this instance.
+- 2026-12-11 (template): `update-pointers.sh` no longer fails on an old jar whose deletion is already staged (it used to push, then stop at `git add` with `pathspec ... did not match`), and it stages before pushing. Tested in scratch repos with a local bare remote: the old script reproduced the failure; the fixed one committed pointer and both jars with the deletion staged and unstaged.
 
 ## Gotchas
 
