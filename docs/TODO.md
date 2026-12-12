@@ -6,6 +6,7 @@ Progress = done steps / total steps in the todo file (rough).
 
 | Todo | Added | Progress | File |
 | --- | --- | --- | --- |
+| packfinder: an `exclude` list in the order files, for packs it must leave alone | 2026-12-11 | 0/6 | [todo/packfinder-exclude.md](todo/packfinder-exclude.md) |
 
 <!--
 Row template (copy below the header row):
