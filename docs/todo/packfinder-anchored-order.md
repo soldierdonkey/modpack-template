@@ -4,7 +4,7 @@ Let packfinder's order files place its packs among packs it doesn't own (built-i
 
 - **Feature:** `packfinder` ([doc](../features/packfinder.md))
 - **Added:** 2026-12-11
-- **Progress:** 0/6 (keep in sync with the row in [../TODO.md](../TODO.md))
+- **Progress:** 4/6 (keep in sync with the row in [../TODO.md](../TODO.md))
 
 ## Decisions
 
@@ -35,11 +35,11 @@ Example, for datapacks between built-in packs:
 
 ## Steps
 
-- [ ] Implement: split the ordering out of `FolderPacks` into a pure placement class, parse `@` entries into groups, apply them in `FolderPacks.reorder`, with the warnings above
-- [ ] Unit tests: no anchors (1.0 order), anchors between foreign packs, missing anchor, anchor on an own pack, unlisted packs, anchor that is the bottom-most pack (`@vanilla`)
-- [ ] Build 1.1.0; update the submodule's `README.md` (Configuration) and `CHANGELOG.md`
-- [ ] Game test in a real instance: a datapack anchored below a built-in pack and one above, a missing anchor, and a resource pack anchored below a mod's pack; check `/datapack list enabled` and the `Reloading ResourceManager:` line. Rule 7 headless test
-- [ ] Commit in `mod-src/packfinder`; here, replace `mods/packfinder-1.0.0.jar` with `packfinder-1.1.0.jar`, run `./fetch.sh --generate`, update `docs/features/packfinder.md` and `CHANGELOG.md`, then `./update-pointers.sh --push packfinder` (pushes the mod repo: ask first)
+- [x] Implement: split the ordering out of `FolderPacks` into a pure placement class, parse `@` entries into groups, apply them in `FolderPacks.reorder`, with the warnings above
+- [x] Unit tests: no anchors (1.0 order), anchors between foreign packs, missing anchor, anchor on an own pack, unlisted packs, anchor that is the bottom-most pack (`@vanilla`)
+- [x] Build 1.1.0; update the submodule's `README.md` (Configuration) and `CHANGELOG.md`
+- [x] Game test in a real instance: a datapack anchored below a built-in pack and one above, a missing anchor, and a resource pack anchored below a mod's pack; check `/datapack list enabled` and the `Reloading ResourceManager:` line. Rule 7 headless test
+- [ ] Commit in `mod-src/packfinder`; here, replace `mods/packfinder-1.0.0.jar` with `packfinder-1.1.0.jar`, update `mods.json` (by hand: `--generate` needs a `minecraftinstance.json`, which the template has none of), `docs/features/packfinder.md`, `docs/feature-map.md` and `TEMPLATE.md`, then `./update-pointers.sh --push packfinder` (pushes the mod repo: ask first)
 - [ ] Release to CurseForge with `./publish.sh packfinder` (needs the owner's `CURSEFORGE_TOKEN`), then close this todo
 
 ## Files
@@ -61,3 +61,4 @@ Example, for datapacks between built-in packs:
 Decisions, open questions, dead ends. Newest at the bottom, dated.
 
 - 2026-12-11: Needed by Soulrend's restructure. Its baseline has 10 Paxi datapacks sorted among the built-in packs (e.g. `intstrong_endrem-1.0.0-1.18.2-1.19.2` between `generated/fragmentum_layer` and `lithostitched/breaks_seed_parity`) and 4 resource packs above all Paxi packs (`Moonlight Mods Dynamic Assets`, `Nightfall Enhance-1.1.6-all.jar:packs/efn_enhance_must`, `fabric`, `generated/fragmentum_layer`). "Below the next anchor" was chosen over "above the previous anchor" because it keeps a file without anchors meaning exactly what it meant in 1.0 (everything on top).
+- 2026-12-11: Steps 1-4 done (packfinder commit 6f65a14, not pushed). The game test ran in the Soulrend instance, because the template has no game install. Paxi had to be taken out for it: Paxi's `MixinPackRepositoryForge` injects into `rebuildSelected` at HEAD and cancels, so packfinder's RETURN injector never runs while Paxi is installed (1.0 had the same limitation; documented as a gotcha). The first run also warned about anchors that do exist, because vanilla rebuilds partial selections while a world loads, so a missing anchor now warns only when no available pack has that ID. `CHANGELOG.md` here is the generated pack's own changelog, so it gets no line. Resource pack IDs seen in Soulrend: `Moonlight Mods Dynamic Assets`, `efn_enhance_must` (the `Reloading ResourceManager:` line shows `Nightfall Enhance-1.1.6-all.jar:packs/efn_enhance_must` for it), `fabric`, `generated/fragmentum_layer`.

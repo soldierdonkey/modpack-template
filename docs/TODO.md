@@ -6,7 +6,7 @@ Progress = done steps / total steps in the todo file (rough).
 
 | Todo | Added | Progress | File |
 | --- | --- | --- | --- |
-| packfinder: anchors in the order files, to place packs among packs it doesn't own | 2026-12-11 | 0/6 | [todo/packfinder-anchored-order.md](todo/packfinder-anchored-order.md) |
+| packfinder: anchors in the order files, to place packs among packs it doesn't own | 2026-12-11 | 4/6 | [todo/packfinder-anchored-order.md](todo/packfinder-anchored-order.md) |
 
 <!--
 Row template (copy below the header row):
