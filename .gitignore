@@ -49,10 +49,10 @@ mods/*.jar
 # ---- Resource packs: fetched by ./fetch.sh from mods.json ----
 resourcepacks/*.zip
 
-# ---- Shader packs: not covered by fetch, each player downloads them ----
+# ---- Shader packs: fetched by ./fetch.sh from mods.json ----
 shaderpacks/*.zip
 
-# ---- Mods not shipped with the pack ----
+# ---- Mods, resource packs and shader packs not shipped with the pack (one path per line) ----
 
 # ---- Config: runtime-only paths ----
 config/spark/tmp/

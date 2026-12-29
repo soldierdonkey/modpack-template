@@ -31,7 +31,7 @@ The 32 indexed files are 31 mods and one shader pack. Dependencies: Minecraft 1.
 | --- | --- |
 | Pack ID | `keo` |
 | The `.mrpack` itself | Keep outside the repo |
-| Shader pack | Not committed (the template ignores `shaderpacks/*.zip`); players download it themselves |
+| Shader pack | Not committed; listed in `mods.json` and downloaded by fetch. At the time of the rehearsal fetch didn't cover shader packs, so the counts below leave it out. |
 | `options.txt`, `config/oculus.properties` | Left ignored in the rehearsal. To ship these defaults, track them with `!` lines or use a default-options mod. |
 | Bundled jars | Get each from its original source; don't commit them |
 

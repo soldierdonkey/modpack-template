@@ -28,7 +28,7 @@ Paths are repo-relative. `DP/` = `datapacks/`. Logic lives in the __PACK_NAME__ 
 
 | Feature | Path | What it does |
 | --- | --- | --- |
-| fetch | `fetch.sh`, `mods.json`, `tools/fetch/` (Rust), `THIRD_PARTY_NOTICES.md` | Downloads and verifies `mods/` and `resourcepacks/` from the manifest; `--generate` rewrites it. |
+| fetch | `fetch.sh`, `mods.json`, `tools/fetch/` (Rust), `THIRD_PARTY_NOTICES.md` | Downloads and verifies `mods/`, `resourcepacks/` and `shaderpacks/` from the manifest; `--generate` rewrites it. |
 | resource-packs | `resourcepacks/`, `resourcepacks/__PACK_ID___assets/`, `config/packfinder/resourcepack_order.json` | Third-party resource packs and the in-house assets pack. |
 | mod-configs | `config/`, `defaultconfigs/`, `config/packfinder/` | Mod settings, pack load order. |
 | run-pack | `run-pack.sh`, `tools/run_pack/` (Rust), `mod-src/__PACK_ID__/.../remote/` (listener) | Launches the client from the shell (offline), runs `--headless` smoke tests (AGENTS.md rule 7), and runs commands in its single-player world (`--send`/`--console`/`--run`). |

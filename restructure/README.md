@@ -55,7 +55,7 @@ grep -rn "<folder you plan to move>" kubejs config python tools    # who reads i
 
 | Found | Goes to | Notes |
 | --- | --- | --- |
-| Third-party `mods/*.jar`, `resourcepacks/*.zip` | Untracked, listed in `mods.json` | [fetch](../docs/features/fetch.md). A jar with no download source is tracked only if its license allows it. |
+| Third-party `mods/*.jar`, `resourcepacks/*.zip`, `shaderpacks/*.zip` | Untracked, listed in `mods.json` | [fetch](../docs/features/fetch.md). A jar with no download source is tracked only if its license allows it. |
 | Your own mod jars and sources | `mod-src/<mod_id>/`, jar tracked in `mods/` | Jars named `<mod_id>-<version>.jar` are recognised as yours. |
 | Global datapacks (Paxi, Open Loader, KubeJS `data/`, …) | `datapacks/<pack_id>_<area>/` | [packfinder](../docs/features/packfinder.md) replaces the loader mod. |
 | Global resource packs of your own | `resourcepacks/<pack_id>_<area>/` | Add them to `config/packfinder/resourcepack_order.json`. |
@@ -63,7 +63,6 @@ grep -rn "<folder you plan to move>" kubejs config python tools    # who reads i
 | KubeJS or CraftTweaker scripts | Stay where the mod reads them | The template wants logic in mods. Write down the exception and add a todo. |
 | Settings in `config/`, `defaultconfigs/` | Stay, tracked | |
 | Worlds, logs, crash reports, screenshots, caches, launcher files, per-player files | Untracked | Covered by the template's `.gitignore`. |
-| Shader packs | Untracked | The template ignores `shaderpacks/*.zip`. fetch doesn't cover them, so players download them. |
 | Player defaults (root `options.txt`, `config/oculus.properties`) | Decide | The template ignores both, so a shipped default would be lost. |
 
 Decide these with the pack's owner before step 2:
@@ -116,7 +115,7 @@ cp "$STAGE/.gitignore" .gitignore
 comm -23 <(grep -v '^#' /tmp/gitignore.old | grep . | sort -u) <(grep -v '^#' .gitignore | grep . | sort -u)
 ```
 
-Put jars that must not ship under `# ---- Mods not shipped with the pack ----`, one line each: `./fetch.sh --generate` leaves those out of `mods.json`.
+Put jars and pack zips that must not ship under `# ---- Mods, resource packs and shader packs not shipped with the pack ----`, one path per line: `./fetch.sh --generate` leaves those out of `mods.json`.
 
 ## 4. Manifest and untracking
 

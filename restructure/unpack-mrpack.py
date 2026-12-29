@@ -8,7 +8,7 @@ Without --manifest: downloads every client file listed in modrinth.index.json, c
 and client-overrides/ on top. Never replaces a file that differs from what it would write, except an override
 replacing another file from the same pack.
 
-With --manifest (after new-pack.sh): only adds the index's mods and resource packs to <instance-dir>/mods.json,
+With --manifest (after new-pack.sh): only adds the index's mods, resource packs and shader packs to <instance-dir>/mods.json,
 with the index's URL and SHA-1, for ./fetch.sh --generate to keep.
 """
 import argparse
@@ -60,7 +60,7 @@ def download(entry):
 
 
 def seed_manifest(root, entries, overrides):
-    """Adds the Modrinth-hosted mods and resource packs that mods.json doesn't list yet."""
+    """Adds the Modrinth-hosted mods, resource packs and shader packs that mods.json doesn't list yet."""
     path = root / "mods.json"
     if not path.is_file():
         die(f"{path} not found: run new-pack.sh first")
@@ -69,7 +69,7 @@ def seed_manifest(root, entries, overrides):
     for entry in entries:
         name = PurePosixPath(entry["path"])
         folder, url = str(name.parent), entry["downloads"][0]
-        if entry["path"] in overrides or {"mods": ".jar", "resourcepacks": ".zip"}.get(folder) != name.suffix:
+        if entry["path"] in overrides or {"mods": ".jar", "resourcepacks": ".zip", "shaderpacks": ".zip"}.get(folder) != name.suffix:
             continue
         listed = manifest.setdefault(folder, [])
         parts = urllib.parse.urlparse(url).path.split("/")  # /data/<project>/versions/<version>/<file>
