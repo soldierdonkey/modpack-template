@@ -116,6 +116,7 @@ Replies come in 4096-byte packets, and one shorter than 4096 bytes ends the repl
 - Agents running it from a sandboxed shell need the sandbox disabled for this command, because GLFW needs the window server.
 - Stopping a headless client without a world loaded falls back to SIGTERM, which can segfault in GLFW teardown and make macOS show "Java quit unexpectedly". The world is saved before that. To end a run early, signal the **script** (`kill -INT <pid>`), not java, so it can send `quit` first. To close a game left running, use `./run-pack.sh --send quit`.
 - The listener runs any command at permission 4 for whoever has the password in `local/run-pack/rcon-password`. It binds 127.0.0.1 only.
+- Forge's client command dispatcher is null until the client has received the server's commands, shortly after joining. `DevRcon` treats that as "no client commands", so early `--run` commands and `quit` go to the server path instead of throwing a `NullPointerException`.
 - `--world` names a folder in `saves/`. Use a throwaway copy (e.g. `saves/Smoke Test`): joining a world writes chunks and player data to it.
 - Does not build on Windows, even in Git Bash: `tools/run_pack/src/main.rs` uses Unix-only APIs (`std::os::unix`, `libc::kill`). Launch from the CurseForge app there.
 - macOS only: the library rules evaluate `os.name` as `osx`, and the Java path is a macOS bundle path.
