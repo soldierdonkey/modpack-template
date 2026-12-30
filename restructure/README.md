@@ -50,7 +50,7 @@ Give every file in the instance a destination before moving anything. List what 
 ```sh
 ls -a
 git ls-files | awk -F/ '{print (NF>1 ? $1 "/" : $1)}' | sort | uniq -c | sort -rn
-grep -rn "<folder you plan to move>" kubejs config python tools    # who reads it?
+grep -rn "<folder you plan to move>" kubejs config tools    # who reads it?
 ```
 
 | Found | Goes to | Notes |
@@ -59,7 +59,7 @@ grep -rn "<folder you plan to move>" kubejs config python tools    # who reads i
 | Your own mod jars and sources | `mod-src/<mod_id>/`, jar tracked in `mods/` | Jars named `<mod_id>-<version>.jar` are recognised as yours. |
 | Global datapacks (Paxi, Open Loader, KubeJS `data/`, …) | `datapacks/<pack_id>_<area>/` | [packfinder](../docs/features/packfinder.md) replaces the loader mod. |
 | Global resource packs of your own | `resourcepacks/<pack_id>_<area>/` | Add them to `config/packfinder/resourcepack_order.json`. |
-| Python generators and helper scripts | `python/<area>/` | Shell and Gradle helpers go in `tools/scripts/<area>/`, Rust apps in `tools/<name>/`. |
+| Generators and helper scripts (Python, shell, Gradle) | `tools/scripts/<area>/` | Rust apps go in `tools/<name>/`. |
 | KubeJS or CraftTweaker scripts | Stay where the mod reads them | The template wants logic in mods. Write down the exception and add a todo. |
 | Settings in `config/`, `defaultconfigs/` | Stay, tracked | |
 | Worlds, logs, crash reports, screenshots, caches, launcher files, per-player files | Untracked | Covered by the template's `.gitignore`. |
@@ -106,7 +106,7 @@ rsync -a --ignore-existing --exclude=target/ "$STAGE"/ "$PACK"/
 | `AGENTS.md`, `CLAUDE.md` | Template rules, then the pack's own conventions and exceptions. |
 | `.gitattributes` | Keep both sets of lines. |
 | `.claude/settings.json` | Merge the permission lists. |
-| Anything in `docs/`, `tools/`, `python/`, `publish.sh` | Rename the pack's file if it does something different; otherwise replace it. |
+| Anything in `docs/`, `tools/`, `publish.sh` | Rename the pack's file if it does something different; otherwise replace it. |
 
 For `.gitignore` in path A:
 
@@ -148,7 +148,7 @@ Do one move per commit, and search for the old path before and after.
 
 - **Global datapacks and resource packs:** `git mv` them into `datapacks/` and `resourcepacks/`. Copy any load order into `config/packfinder/datapack_order.json` or `resourcepack_order.json` (lowest priority first; check the result in game). Then remove the old loader mod, and any library only it used, through the CurseForge app, and rerun `./fetch.sh --generate`.
 - **Pack metadata:** give every pack of your own a `README.md`, `CHANGELOG.md` and `pack.properties` ([mod-publishing](../docs/features/mod-publishing.md)). Copy them from `datapacks/<pack_id>_core/` and change the names.
-- **Generators:** `git mv` into `python/<area>/`. Then update every relative root, output path, image path, script that reads the folder, and ignore rule. Recreate any virtualenv inside it. Run the generator and compare its output with the old files.
+- **Generators:** `git mv` into `tools/scripts/<area>/`. Then update every relative root, output path, image path, script that reads the folder, and ignore rule. Recreate any virtualenv inside it. Run the generator and compare its output with the old files.
 - **Mod sources:** move each into `mod-src/<mod_id>/` and check that its build copies the jar into `mods/` ([mod-template](../docs/features/mod-template.md)). A mod useful outside the pack can be a [submodule](../docs/features/submodules.md).
 
 ## 6. Write the docs

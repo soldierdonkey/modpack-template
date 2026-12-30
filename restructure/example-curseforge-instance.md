@@ -1,6 +1,6 @@
 # Example: a repo made from a CurseForge instance (MinTech)
 
-[MinTech](https://github.com/soldierdonkey/Mintech) restructured with the [workflow](README.md), path A. Rehearsed on 2026-11-29 on a scratch copy: HEAD `3ab9363` plus its uncommitted editor changes, committed first. The real repo was not changed.
+[MinTech](https://github.com/soldierdonkey/Mintech) restructured with the [workflow](README.md), path A. Rehearsed on 2026-11-29 on a scratch copy: HEAD `3ab9363` plus its uncommitted editor changes, committed first. The real repo was not changed. The template had a `python/` folder at the time; generators now go in `tools/scripts/<area>/`, so read `python/materials/` below as `tools/scripts/materials/` (one level deeper, so relative roots need one more `..`).
 
 ## Starting point
 
