@@ -12,6 +12,8 @@
 # then creates the repo (public, or private with --private) and pushes the new mod to it. Such a mod must not
 # depend on a core mod specific to this modpack, must have use cases outside it, and its id has no
 # __PACK_ID___ prefix. Needs gh, logged in. See docs/features/submodules.md.
+#
+# Needs Rust: the text edits are done by tools/new_mod, which this builds.
 set -euo pipefail
 
 usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
@@ -37,6 +39,8 @@ HERE="$(cd "$(dirname "$0")" && pwd -P)"
 ROOT="$(cd "$HERE/../.." && pwd -P)"
 DEST="$HERE/../$ID"
 [ -e "$DEST" ] && die "$DEST already exists"
+cargo build --quiet --release --manifest-path "$ROOT/tools/new_mod/Cargo.toml"
+TOOL="$ROOT/tools/new_mod/target/release/new-mod"
 
 # Everything that can fail is checked before asking, and nothing is created before a yes.
 if [ -n "$STANDALONE" ]; then
@@ -109,59 +113,12 @@ find "$DEST" -depth -name '*__MOD_*' | while read -r p; do
 done
 
 # Replace placeholders inside text files
-find "$DEST" -type f \( -name '*.java' -o -name '*.gradle' -o -name '*.properties' -o -name '*.toml' -o -name '*.md' -o -name '*.json' -o -name '*.mcmeta' \) ! -path '*/gradle/wrapper/*' |
-while read -r f; do
-  python3 - "$f" "$ID" "$CLASS" "$NAME" "$DESC" <<'PY'
-import sys
-f, i, c, n, d = sys.argv[1:]
-s = open(f).read()
-for k, v in (("__MOD_ID__", i), ("__MOD_CLASS__", c), ("__MOD_NAME__", n), ("__MOD_DESCRIPTION__", d)):
-    s = s.replace(k, v)
-open(f, "w").write(s)
-PY
-done
-
-if [ "$DEV" = "--dev" ]; then
-  python3 - "$DEST" <<'PY'
-import re, sys
-root = sys.argv[1]
-p = root + "/build.gradle"
-s = open(p).read()
-s = re.sub(r"\n// ---- CurseForge publishing.*?// ---- end CurseForge publishing ----\n", "\n", s, flags=re.S)
-s = s.replace("    id 'net.darkhax.curseforgegradle' version '1.1.28'\n", "")
-open(p, "w").write(s)
-p = root + "/gradle.properties"
-s = open(p).read()
-s = re.sub(r"\n## CurseForge.*", "\n", s, flags=re.S)
-open(p, "w").write(s)
-p = root + "/src/main/resources/META-INF/mods.toml"
-s = open(p).read().replace('# displayTest=', 'displayTest=')
-open(p, "w").write(s)
-p = root + "/README.md"
-s = open(p).read()
-s = re.sub(r"### Publishing to CurseForge.*?(?=\n## Credits)", "", s, flags=re.S)
-s = s.replace("**An add-on for the __PACK_NAME__ modpack.**", "**Internal tooling for the __PACK_NAME__ development instance.**")
-s = s.replace("\nForge 1.20.1 mod by", "\n> **⚠ Do not ship this mod.** Leave `" + root.split('/')[-1] + "-*.jar` out of the modpack export. It is not published to CurseForge.\n\nForge 1.20.1 mod by", 1)
-open(p, "w").write(s)
-PY
-fi
+"$TOOL" fill "$DEST" "$ID" "$CLASS" "$NAME" "$DESC"
+[ -z "$DEV" ] || "$TOOL" dev "$DEST" "$ID"
 
 if [ -n "$STANDALONE" ]; then
   # The mod's own repo: no pack branding in the README, and its own ignore and line-ending rules.
-  python3 - "$DEST/README.md" "$ID" <<'PY'
-import sys
-p, mod = sys.argv[1:]
-s = open(p).read()
-for old, new in (
-    ("**An add-on for the __PACK_NAME__ modpack.** ", ""),
-    ("**Internal tooling for the __PACK_NAME__ development instance.** ", ""),
-    (" for the __PACK_NAME__ modpack. License:", ". License:"),
-    (" and copied into the instance's `mods/` folder, replacing any older `%s-*.jar`." % mod,
-     ". In a checkout at `mod-src/%s/` inside a modpack instance, it is also copied into the instance's `mods/` folder, replacing any older `%s-*.jar`." % (mod, mod)),
-):
-    s = s.replace(old, new)
-open(p, "w").write(s)
-PY
+  "$TOOL" standalone "$DEST" "$ID"
   printf '%s\n' .DS_Store .idea/ '*.iml' build/ .gradle/ bin/ out/ run/ > "$DEST/.gitignore"
   printf '%s\n' 'gradlew text eol=lf' '*.sh text eol=lf' '*.bat text eol=crlf' '*.jar binary' > "$DEST/.gitattributes"
   chmod +x "$DEST/gradlew"
@@ -184,15 +141,7 @@ PY
   git -C "$ROOT" "${auth[@]}" submodule add -q -b main "$URL" "mod-src/$ID"
 
   # The jar doesn't match the pack's own-mod pattern, so it needs its own exception to stay in git.
-  python3 - "$ROOT/.gitignore" "!mods/$ID-*.jar" <<'PY'
-import sys
-p, line = sys.argv[1:]
-lines = open(p).read().splitlines() if __import__("os").path.exists(p) else []
-if line not in lines:
-    at = next((i for i, l in enumerate(lines) if l.startswith("# Third-party jars kept in git")), len(lines))
-    lines.insert(at, line)
-    open(p, "w").write("\n".join(lines) + "\n")
-PY
+  "$TOOL" gitignore "$ROOT/.gitignore" "!mods/$ID-*.jar"
 
   DONE=yes
   echo "Created https://github.com/$OWNER/$ID and added it at mod-src/$ID ($CLASS${DEV:+, dev-only})"

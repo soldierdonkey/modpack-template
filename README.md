@@ -9,7 +9,7 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 | `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder` (a [submodule](docs/features/submodules.md)). New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
 | `config/`, `defaultconfigs/` | Mod configs, and server config defaults copied into new worlds. |
 | `datapacks/`, `resourcepacks/` | Every pack here is always loaded, by [packfinder](docs/features/packfinder.md) (priority in `config/packfinder/`). All custom data lives in `datapacks/__PACK_ID___*`. |
-| `tools/` | Rust apps (`fetch`, `generate_instance`, `run_pack`), and generators and helper scripts (Python, shell, Gradle) in `scripts/<area>/` (`publish/`). |
+| `tools/` | Rust apps (`fetch`, `generate_instance`, `new_mod`, `run_pack`), and generators and helper scripts (Python, shell, Gradle) in `scripts/<area>/` (`publish/`). |
 | `run-pack.sh` | Launch the instance from the shell, headless smoke tests, commands in the running world. See [docs/features/run-pack.md](docs/features/run-pack.md). |
 | `fetch.sh`, `mods.json` | Mod, resource pack and shader pack manifest, and the script that downloads and verifies `mods/`, `resourcepacks/` and `shaderpacks/` from it. See [docs/features/fetch.md](docs/features/fetch.md). |
 | `generate-instance.sh` | Write `minecraftinstance.json` for a clone that wasn't created in the CurseForge app. See [docs/features/instance-file.md](docs/features/instance-file.md). |
@@ -26,7 +26,7 @@ Not tracked (see [.gitignore](.gitignore)): worlds, logs, crash dumps, launcher 
 
 ## Getting started
 
-> **Windows:** run the `.sh` scripts in [Git Bash](https://git-scm.com/downloads/win) (included with Git for Windows), not PowerShell or Command Prompt. The scripts are untested on Windows; see the [run-pack gotchas](docs/features/run-pack.md#gotchas) before using `run-pack.sh`. `new-mod.sh` also needs `python3` on PATH.
+> **Windows:** run the `.sh` scripts in [Git Bash](https://git-scm.com/downloads/win) (included with Git for Windows), not PowerShell or Command Prompt. The scripts are untested on Windows; see the [run-pack gotchas](docs/features/run-pack.md#gotchas) before using `run-pack.sh`.
 
 1. Clone the repo with its submodules (`git clone --recurse-submodules`) into a CurseForge instance folder (the repo root is the instance root). Then run the [one-time git setup](docs/features/submodules.md#setting-up-a-clone).
 2. Run `./fetch.sh` to download the mods, resource packs and shader packs (needs [Rust](https://rustup.rs); it walks you through the few manual downloads). Run it again after a pull that changes `mods.json`.

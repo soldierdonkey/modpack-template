@@ -6,6 +6,7 @@ Starting point for new custom __PACK_NAME__ mods (Forge 1.20.1, ForgeGradle 6), 
 
 - `mod-src/_template/`: the template. It is not a buildable mod itself, because it contains `__MOD_*__` placeholders.
 - `mod-src/_template/new-mod.sh`: scaffolding script, including standalone repo creation.
+- `tools/new_mod/Cargo.toml`, `tools/new_mod/Cargo.lock`, `tools/new_mod/src/main.rs`: Rust helper with the script's text edits (placeholders, `--dev`, `--standalone`, `.gitignore`). No crate dependencies.
 - `mod-src/_template/build.gradle`: ForgeGradle build. It includes the `copyJarToMods` task and a CurseForge block fenced by `// ---- CurseForge publishing` … `// ---- end CurseForge publishing ----`.
 - `mod-src/_template/gradle.properties`: versions (MC 1.20.1, Forge __FORGE_VERSION__) and mod metadata placeholders. Group `__GROUP__.<mod_id>`, author `__AUTHOR__`.
 - `mod-src/_template/settings.gradle`, `gradlew`, `gradlew.bat`, `gradle/wrapper/`: Gradle 8.8 wrapper.
@@ -24,7 +25,7 @@ cd mod-src
 ./_template/new-mod.sh foo "Foo" "One-line description." --standalone                  # own repo + submodule
 ```
 
-The script copies the template to `mod-src/<mod_id>/` (see [Standalone mods](#standalone-mods) for the difference there) and replaces:
+The script needs `cargo` on PATH: it builds `tools/new_mod` before creating anything. It copies the template to `mod-src/<mod_id>/` (see [Standalone mods](#standalone-mods) for the difference there) and replaces:
 
 | Placeholder | Becomes |
 | --- | --- |
@@ -91,6 +92,7 @@ No `LICENSE` file is added: `mod_license` stays `All Rights Reserved` until you 
 
 ## Changes
 
+- 2026-12-29 (template): the text edits moved from inline Python to `tools/new_mod` (Rust), so Python is no longer needed. Files with CRLF line endings keep them. Tested on macOS: normal, `--dev` and `--standalone` mods (against a stand-in for GitHub) are identical to the Python version's. Not run on Windows.
 - __DATE__: Created from the modpack template. Not yet tested in this instance.
 
 ## Gotchas
@@ -99,4 +101,4 @@ No `LICENSE` file is added: `mod_license` stays `All Rights Reserved` until you 
 - The template itself isn't a buildable project (it has placeholders in paths and files). Always scaffold first.
 - Gradle 8.8 needs JDK 17 or 21. A newer default JDK fails with `Unsupported class file major version`. Set `JAVA_HOME`.
 - A new mod is a new feature. Add `docs/features/<feature-name>.md`, a row in [feature-map.md](../feature-map.md), a row in the index in [docs/README.md](../README.md), and a CHANGELOG line if the change is player-visible.
-- The `--dev` edits are text substitutions on the template. If the CurseForge fence markers in `build.gradle` change, update `new-mod.sh` too.
+- The `--dev` edits are text substitutions on the template. If the CurseForge fence markers in `build.gradle` change, or the README lines it rewrites, update `tools/new_mod/src/main.rs` too.
