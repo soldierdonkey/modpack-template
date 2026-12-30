@@ -8,7 +8,7 @@ To move a modpack that already exists into this layout, follow [restructure/READ
 
 ## Create a pack
 
-> **Windows:** run the `.sh` scripts in Git Bash. `new-pack.sh` also needs `python3` on PATH. See the [README note](README.md#getting-started) for which scripts don't fully work there.
+> **Windows:** run the `.sh` scripts in Git Bash. `new-pack.sh` also needs `python3` on PATH. See the [README note](README.md#getting-started) for what doesn't work there.
 
 1. Create the instance in the CurseForge app (Minecraft 1.20.1, Forge 47.x) and launch it once, so Forge and its libraries are installed.
 2. From this folder:
