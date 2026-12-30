@@ -8,7 +8,7 @@ To move a modpack that already exists into this layout, follow [restructure/READ
 
 ## Create a pack
 
-> **Windows:** run the `.sh` scripts in Git Bash. `new-pack.sh` also needs `python3` on PATH. See the [README note](README.md#getting-started) for what doesn't work there.
+> **Windows:** run the `.sh` scripts in Git Bash. `new-pack.sh` also needs `python3` on PATH. See the [README note](README.md#getting-started) for details.
 
 1. Create the instance in the CurseForge app (Minecraft 1.20.1, Forge 47.x) and launch it once, so Forge and its libraries are installed.
 2. From this folder:
@@ -71,7 +71,7 @@ Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot
 ## Fixed choices
 
 - Minecraft 1.20.1, Forge 47.x, ForgeGradle 6, Gradle 8.8, JDK 17 or 21. Pack formats are 15. Another version needs changes to `mod-src/_template/gradle.properties`, the `pack.mcmeta` files, `python/publish/build.gradle` (`addGameVersion`) and the Java in `mod-src/`.
-- run-pack is macOS only, as in Winterheart.
+- run-pack also supports Windows (untested there), unlike Winterheart's, which is macOS only.
 - packfinder loads every pack in `datapacks/` and `resourcepacks/`.
 
 ## Keeping it in step with Winterheart
