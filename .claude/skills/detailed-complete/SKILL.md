@@ -10,7 +10,7 @@ You are the orchestrator for one todo in this repo. You plan the order, write th
 
 Todo: `$ARGUMENTS`
 
-The argument is a todo file path (`docs/todo/<feature-name>-<slug>.md`) or a slug. A slug matches a file whose name is the slug or ends in `-<slug>.md` (for a file `docs/todo/<feature-name>-new-thing.md`, `new-thing` finds it). If the argument is empty, nothing matches, or more than one file does, ask which todo, offering the files in `docs/todo/` (except `README.md` and `_template.md`). Take exactly one todo; for several, point the user to `/bulk-todo`.
+The argument is a todo file path (`docs/todo/<feature-name>-<slug>.md`) or a slug. A slug matches a file whose name is the slug or ends in `-<slug>.md` (for a file `docs/todo/<feature-name>-new-thing.md`, `new-thing` finds it). If the argument is empty, nothing matches, or more than one file does, ask which todo, offering the files in `docs/todo/` (except `README.md` and `_template.md`). Take exactly one todo; for several, point the user to `/bulk-todo`, and for a small one, to `/quick-complete`.
 
 **Sequential means sequential.** Steps run in the order the todo lists them, and only one agent runs at a time, research included. Step N+1 doesn't start until step N is committed and reviewed, or is blocked and later steps don't depend on it (step 3).
 
@@ -23,7 +23,7 @@ Read, in this order:
 - `docs/todo/README.md` (the workflow) and `docs/TODO.md` (the index).
 - The todo file, in full. Then every feature doc and audit it links, skimmed enough to know which system each step touches.
 - `docs/features/run-pack.md`: how the game is launched, tested and stopped from the shell.
-- `.claude/commands/resolve.md`: how questions are put to the user.
+- `.claude/skills/resolve/SKILL.md`: how questions are put to the user.
 
 Then:
 
@@ -135,7 +135,7 @@ Ask only when one of these holds:
 - the next step in order is blocked on a question and no later step can go ahead;
 - every remaining step is done or blocked.
 
-When you ask, follow `.claude/commands/resolve.md`:
+When you ask, follow `.claude/skills/resolve/SKILL.md`:
 
 - Sort the batch, most consequential first, and show it as a numbered list.
 - Ask detailed questions in chat one at a time, with options, pros and cons, and a recommendation.

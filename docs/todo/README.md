@@ -26,7 +26,7 @@ How multi-step work is tracked. The list of open todos is [../TODO.md](../TODO.m
 - Notes, decisions and dead ends go in the todo file's **Notes** section, not in `TODO.md`.
 - Commits follow [AGENTS.md](../../AGENTS.md) as usual (feature-name prefix, docs in the same commit).
 
-To have Claude Code do the work with sub-agents, use `/detailed-complete <todo>` for one todo or `/bulk-todo` for several ([agent-commands](../features/agent-commands.md)).
+To have Claude Code do the work, use `/quick-complete <todo>` for a small todo, `/detailed-complete <todo>` for one that needs care, or `/bulk-todo` for several ([agent-commands](../features/agent-commands.md)).
 
 ## Finishing a todo
 

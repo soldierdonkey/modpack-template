@@ -32,7 +32,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `AGENTS.md`, `CLAUDE.md` | Same rules, with the pack's names | [agent-commands](docs/features/agent-commands.md) |
 | `README.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md` | Skeletons | |
 | `.gitignore`, `.gitattributes` | Generic sections only. Winterheart's mod-specific config lines are left out. | |
-| `.claude/commands/`, `.claude/skills/`, `.claude/settings.json` | `/resolve` extended; `/detailed-complete` and `/bulk-todo` adapted from soulrend-rust-edition, not from Winterheart | [agent-commands](docs/features/agent-commands.md) |
+| `.claude/skills/`, `.claude/settings.json` | `/resolve` extended and made a skill; `/detailed-complete` and `/bulk-todo` adapted from soulrend-rust-edition; `/quick-complete` new in the template | [agent-commands](docs/features/agent-commands.md) |
 | `docs/` | `README.md` (feature index), `feature-map.md`, `data-map.md`, `TODO.md`, `_template.md`, `todo/`, `audits/`, and the feature docs listed in this table | |
 | `mod-src/_template/` | Mod template + `new-mod.sh`, with group, author and pack name filled in | [mod-template](docs/features/mod-template.md) |
 | `mod-src/<pack_id>/` | New core mod: scaffolded with `new-mod.sh`, plus run-pack's command listener (`remote/`) | [core](docs/features/core.md) |

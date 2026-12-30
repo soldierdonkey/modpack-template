@@ -1,5 +1,6 @@
 ---
-description: Resolve the open questions in a plan or draft, one at a time, update the docs that reference them, then commit
+name: resolve
+description: Resolve the open questions in a plan or draft, one at a time with the user, update the docs that reference them, then commit. Doesn't carry out the plan. Use when the user types /resolve or asks to settle a plan's open questions, or when a todo given to complete still has questions that block it.
 argument-hint: <path to plan file>
 ---
 
@@ -108,7 +109,7 @@ Once every open question is resolved or deferred:
 3. If the plan is new and the repo workflow expects other files with it that don't exist yet (e.g. a row in `docs/TODO.md`), say so in your reply. Don't add those files yourself.
 4. Give the user a short summary: how many questions were resolved (asked / auto-resolved), which were deferred, which docs were updated or left for the user (step 8), and the commit hash.
 
-**Do not start carrying out the plan.** Wait until the user asks.
+**Do not start carrying out the plan.** Wait until the user asks. If another skill ran this one to get a todo ready, the user already has: go back to that skill.
 
 ## Rules
 

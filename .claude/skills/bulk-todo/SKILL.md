@@ -21,7 +21,7 @@ Read, in this order:
 - `docs/todo/README.md` (the workflow) and `docs/TODO.md` (the index).
 - Every todo file in the batch, and any todo outside it that a batch todo links to or shares files with. Skim the feature docs and audits each one links.
 - `docs/features/run-pack.md`: how the game is launched, tested and stopped from the shell.
-- `.claude/commands/resolve.md`: how questions are put to the user.
+- `.claude/skills/resolve/SKILL.md`: how questions are put to the user.
 
 Then:
 
@@ -133,7 +133,7 @@ Ask only when one of these holds:
 - every remaining todo is blocked on a question or on the user;
 - no other work is left.
 
-When you ask, follow `.claude/commands/resolve.md`:
+When you ask, follow `.claude/skills/resolve/SKILL.md`:
 
 - Sort the whole batch, most consequential first, and show it as a numbered list.
 - Ask detailed questions in chat one at a time, with options, pros and cons, and a recommendation.

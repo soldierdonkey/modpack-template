@@ -33,7 +33,7 @@ Paths are repo-relative. `DP/` = `datapacks/`. Logic lives in the __PACK_NAME__ 
 | resource-packs | `resourcepacks/`, `resourcepacks/__PACK_ID___assets/`, `config/packfinder/resourcepack_order.json` | Third-party resource packs and the in-house assets pack. |
 | mod-configs | `config/`, `defaultconfigs/`, `config/packfinder/` | Mod settings, pack load order. |
 | run-pack | `run-pack.sh`, `tools/run_pack/` (Rust), `mod-src/__PACK_ID__/.../remote/` (listener) | Launches the client from the shell (offline), runs `--headless` smoke tests (AGENTS.md rule 7), and runs commands in its single-player world (`--send`/`--console`/`--run`). |
-| agent-commands | `.claude/commands/`, `.claude/skills/`, `.claude/settings.json`, `AGENTS.md`, `CLAUDE.md` | Contributor rules, and Claude Code slash commands and skills (`/resolve`, `/detailed-complete`, `/bulk-todo`). |
+| agent-commands | `.claude/skills/`, `.claude/settings.json`, `AGENTS.md`, `CLAUDE.md` | Contributor rules, and Claude Code skills (`/resolve`, `/quick-complete`, `/detailed-complete`, `/bulk-todo`). |
 
 ## Research notes
 

@@ -54,4 +54,4 @@ Rules for contributors working in this repo. For the project layout see [README.
 
 Workflow in [docs/todo/README.md](docs/todo/README.md).
 
-- **Bare todo path given** (e.g. `docs/todo/core-example-slug.md`): first check whether the todo is fleshed out enough to complete (clear steps, decisions made, nothing left to ask). If yes, complete it. If no, run `/resolve` on it.
+- **Bare todo path given** (e.g. `docs/todo/core-example-slug.md`): first check whether the todo is fleshed out enough to complete (clear steps, decisions made, nothing left to ask). If yes, complete it with `/quick-complete`. If no, run `/resolve` on it.
