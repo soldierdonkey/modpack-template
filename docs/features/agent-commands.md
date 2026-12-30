@@ -8,6 +8,7 @@ Project skills for Claude Code, stored in `.claude/skills/<name>/SKILL.md`. Each
 - `.claude/skills/quick-complete/SKILL.md`: `/quick-complete <todo>`, which completes one todo in the current session.
 - `.claude/skills/detailed-complete/SKILL.md`: `/detailed-complete <todo>`, which completes one todo step by step with sub-agents.
 - `.claude/skills/bulk-todo/SKILL.md`: `/bulk-todo <todos or all>`, which works through several todos with sub-agents.
+- `.claude/skills/review-todo/SKILL.md`: `/review-todo <todo> [<base>..<end>]`, which reviews the commits made for a todo. The other three todo skills use it for their reviews.
 - `.claude/settings.json`: project permissions (allows `git add` and `git commit`, so rule 8 commits run without prompts).
 - `AGENTS.md`: contributor rules. `CLAUDE.md` imports it so Claude Code always loads it.
 
@@ -30,19 +31,30 @@ The recommended way to fill out a skeleton plan, such as a new `docs/todo/<featu
 
 ### /quick-complete, /detailed-complete and /bulk-todo
 
-All three carry out todos from `docs/todo/` ([workflow](../todo/README.md)). With `/quick-complete`, the main session does the work itself. With the other two it only orchestrates: it writes a shared brief in its scratchpad, spawns Opus sub-agents, checks their commits and collects questions.
+All three carry out todos from `docs/todo/` ([workflow](../todo/README.md)). With `/quick-complete`, the main session does the work itself and spawns only a reviewer. With the other two it only orchestrates: it writes a shared brief in its scratchpad, spawns Opus sub-agents, checks their commits and collects questions. All three have the work reviewed with [/review-todo](#review-todo).
 
 | | `/quick-complete` | `/detailed-complete` | `/bulk-todo` |
 | --- | --- | --- | --- |
 | Takes | One todo | One todo | Several, or `all` |
-| Agents | None | Planner, implementer and reviewer for each step, one at a time | One implementer at a time, up to about 3 read-only research agents beside it |
-| Effort | The session's own | High | Medium |
+| Agents | One reviewer, however many steps | Planner, implementer and reviewer for each step, one at a time | One implementer at a time, then one reviewer for its todo; up to about 3 read-only research agents beside them |
+| Effort | The session's own; reviewer medium | High | Medium |
+| Review | Once, after the last step | After each step | After each todo |
+| Fixes | The main session, not reviewed again | A fresh implementer, then a new review; up to two rounds | As `/detailed-complete` |
 | Order | As the todo lists its steps | As the todo lists its steps | Dependencies, readiness, then bugs first and oldest first |
 
 - **One implementer at a time**, because they share the checkout, `mods/` and the one game instance run-pack can start. Read-only agents never build a mod: that replaces its jar in `mods/`.
 - **Tests** follow AGENTS.md rule 7. The session picks a throwaway world first, and asks if there is none. What a headless run can't show ends up in one in-game checklist for the user.
 - **Questions:** what existing docs and patterns answer is inferred (logged as `Inferred:` in the todo). The rest goes to the user in `/resolve`'s format: in batches with sub-agents, or as soon as it blocks the work in `/quick-complete`.
 - **Pushing:** nothing is pushed, except commits of a [submodule mod](submodules.md) the user allowed. Publishing and creating repos are left to the user.
+
+### /review-todo
+
+An independent, read-only review of the commits made for one todo. The reviewer is a fresh sub-agent that hasn't seen the implementer's reasoning. It checks four things: correctness, the todo's intent (steps, Decisions, inferred decisions), the rules in `AGENTS.md`, and the test evidence. It ends with a verdict, `pass` or `fix`, and findings with file and line. Minor findings don't cause a `fix`.
+
+- The skill file is the only copy of the review rules. The calling skills say when to review, what to pass in and who fixes the findings.
+- Callers have the sub-agent read the skill file by path.
+- Typed by a user, it spawns a reviewer only if the session wrote the changes itself. Without a range, it works one out from the git history.
+- A todo is closed only after its review, because closing deletes the file the reviewer reads. In `/bulk-todo` the orchestrator closes it, not the implementer.
 
 ## Config / tunables
 
@@ -54,10 +66,12 @@ None.
 - 2026-12-29 (template): added `/detailed-complete` and `/bulk-todo`, and `/resolve` now updates the docs that mention a resolved question. Adapted from the soulrend-rust-edition repo. None of the three has been run in a pack yet.
 - 2026-12-29 (template): `/resolve` moved from `.claude/commands/` to `.claude/skills/`, beside the others; added `/quick-complete`, which the bare path of a ready todo now runs. Not yet run on a real todo.
 - 2026-12-29 (template): added a table of use cases to the todo workflow; the comparison here covers only how the skills work.
+- 2026-12-29 (template): added `/review-todo`, taken from the review step of `/detailed-complete` and extended with correctness and test evidence. `/detailed-complete` now uses it, it replaces the final self-check in `/quick-complete`, and `/bulk-todo` gains a review after each todo. Not yet run on a real todo.
 
 ## Gotchas
 
 - In detailed mode the agent waits for a typed reply instead of opening the question dialog, so that the pros/cons text stays visible.
 - If the plan is new, `/resolve` doesn't add its `docs/TODO.md` row. It only says the row is missing.
 - `/detailed-complete` and `/bulk-todo` repeat the same environment facts and nearly the same question policy, so that each works alone. Change both together, and check them when rule 7 or [run-pack](run-pack.md) changes.
-- Those two use many sub-agents, so they cost far more than `/quick-complete`.
+- It is named `/review-todo`, not `/review`, to stay clear of Claude Code's own review commands.
+- `/detailed-complete` and `/bulk-todo` use many sub-agents, so they cost far more than `/quick-complete`.

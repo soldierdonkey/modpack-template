@@ -101,9 +101,9 @@ Give it the step, the plan file path, and the answers that apply. It must:
 
 ### c. Reviewer (read-only)
 
-Give it the step, the plan file, and the commit range the implementer reported (for a submodule mod, the range in that repo too). It checks the diff against the step text, the todo's Decisions and the plan, and against `AGENTS.md`: docs and Files sections current, files where "Where things go" puts them, exact IDs that exist, CHANGELOG, tick and Progress in sync, tracked jar and `mods.json` in step with the source, one logical change per commit. It may repeat the headless run, but doesn't build mods, edits nothing in the repo and commits nothing. It writes `<scratchpad>/detailed-complete/<todo-slug>/reviews/step-<N>.md` and reports findings ranked most severe first, each with file and line, and a verdict: `pass`, or `fix` with the list.
+Its prompt also says: "Read `.claude/skills/review-todo/SKILL.md` and follow it. You were spawned to review." That file holds what it checks, its read-only rules and its report format. Give it the todo path, the step, the plan file, the commit range the implementer reported (for a submodule mod, the range in that repo too), and the report file `<scratchpad>/detailed-complete/<todo-slug>/reviews/step-<N>.md`.
 
-If the verdict is `fix`, spawn a fresh implementer with the review file to fix exactly those findings, then review again. After two fix rounds, stop and put what's left to the user.
+If the verdict is `fix`, spawn a fresh implementer with the review file to fix exactly its "Must fix" findings, then review again with a fresh reviewer. After two fix rounds, stop and put what's left to the user.
 
 ### After each step
 
@@ -117,13 +117,11 @@ Run `git status --short` and `git log --oneline` to confirm what the agents clai
 > 3. **Keep going around it.** Finish and commit every part that doesn't depend on a deferred question. Where a part is blocked, build what doesn't depend on the answer, with your recommended value as a data or config field if that makes a later change cheap. Leave the step unticked.
 > 4. If a check fails for reasons outside your change, or can't run (the instance is already running, the display is asleep), say so in the report rather than skipping it silently.
 
-### Report formats (every agent ends with its own)
+### Report formats (planners and implementers end with their own; the reviewer's is in `/review-todo`)
 
 > **Planner:** the plan file path; the expected commits; inferred decisions, one line each, with the file each mirrors; open questions, each tagged `detailed` (architecture, scope, data format, tuning with no precedent) or `quick` (names, defaults, wording, file locations), with options and a recommendation.
 >
 > **Implementer:** commits made (hashes and first lines); whether the step is ticked, and if not, what blocks it; each check run, pass or fail, with load time and notable log lines, and any that didn't apply or couldn't run; inferred decisions; deferred questions, tagged as above; anything the user must check in the running game, as checklist lines; facts later agents should know.
->
-> **Reviewer:** verdict (`pass` or `fix`); findings, most severe first, with file and line; checks run and their results.
 
 ## 5. Collect questions; ask only in batches
 

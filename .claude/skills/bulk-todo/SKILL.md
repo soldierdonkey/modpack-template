@@ -1,6 +1,6 @@
 ---
 name: bulk-todo
-description: Orchestrate a list of todos from docs/todo/ together - one implementing sub-agent at a time, read-only research agents in parallel, user questions asked in batches. Use when the user types /bulk-todo or asks to clear several todos at once.
+description: Orchestrate a list of todos from docs/todo/ together - one implementing sub-agent at a time, a read-only reviewer after each todo, read-only research agents in parallel, user questions asked in batches. Use when the user types /bulk-todo or asks to clear several todos at once.
 argument-hint: <todo paths or slugs, or "all">
 ---
 
@@ -89,7 +89,8 @@ Give each implementer a self-contained prompt (it doesn't see this conversation)
   - update `CHANGELOG.md` for player-visible changes;
   - run the brief's check for the kind of change before each commit, read the log, and record the result as rule 7 says; add a line to the in-game checklist for what it can't show;
   - commit each working step with the feature-name prefix, staging only its own files (`git add <paths>`, never `-A`);
-  - never push, except a submodule mod the user allowed.
+  - never push, except a submodule mod the user allowed;
+  - don't close the todo when its last step is ticked: the review needs the todo file, and you close it afterwards.
 - The answers and plan from step 5 that apply to this todo.
 - An instruction to stop every process it started before it reports, and only those.
 
@@ -112,7 +113,7 @@ Use one research agent per todo, up to about 3 at a time. When a plan comes back
 > 3. **Keep going around it.** Finish and commit every step that doesn't depend on a deferred question. Where a step is blocked, build the parts that don't depend on the answer, with your recommended value as a data or config field if that makes a later change cheap. Leave the step unticked.
 > 4. If a check fails for reasons outside your change, or can't run (the instance is already running, the display is asleep), say so in the report rather than skipping it silently.
 
-### Report format (every agent ends with this)
+### Report format (implementers and research agents end with this; the reviewer's is in `/review-todo`)
 
 > - Steps done (with commit hashes) and steps left, with what blocks each.
 > - Each check run, pass or fail, with load time and notable log lines, and any that didn't apply or couldn't run.
@@ -121,7 +122,16 @@ Use one research agent per todo, up to about 3 at a time. When a plan comes back
 > - Anything the user must check in the running game, as checklist lines.
 > - Facts later agents should know (the orchestrator adds them to `common.md`).
 
-After each implementer's report, run `git status --short` and `git log --oneline` to confirm what the agent claimed. Check that nothing outside its files changed, the pre-existing changes are untouched, and no game it started is left (`pgrep -f -- "--gameDir $PWD"`). Then start the next implementer.
+After each implementer's report, run `git status --short` and `git log --oneline` to confirm what the agent claimed. Check that nothing outside its files changed, the pre-existing changes are untouched, and no game it started is left (`pgrep -f -- "--gameDir $PWD"`). Then review the work before you start the next implementer.
+
+### Review each todo
+
+Note the current commit (`git rev-parse HEAD`) before each implementer starts: it is the base for the review. After the report, if the implementer committed anything, spawn one fresh reviewer for that todo, with `effort: "medium"` like the others. Research agents may keep running beside it, but no implementer. Its prompt: "Read `<scratchpad>/bulk-todo/common.md` first. Then read `.claude/skills/review-todo/SKILL.md` and follow it. You were spawned to review." Add the todo path, the range `<base>..HEAD` (and the range in a submodule mod's repo), the steps done, the plan file if there is one, and the report file `<scratchpad>/bulk-todo/reviews/<todo-slug>.md`.
+
+- **`pass`:** if every step is ticked, close the todo yourself (step 6). Then start the next implementer.
+- **`fix`:** spawn a fresh implementer with the review file to fix exactly its "Must fix" findings, then review again with a fresh reviewer. After two fix rounds, put what's left in the question queue and go on to the next todo that doesn't depend on it.
+
+The reviewer's questions go in the question queue. A blocked todo is reviewed for the steps it finished; when it resumes, review only the new commits.
 
 ## 5. Collect questions; ask only in batches
 
@@ -149,13 +159,13 @@ After the user answers:
 
 ## 6. Finish
 
-Stop when every todo in the batch is finished or blocked only on the user. A todo is finished when all its steps are ticked. Its closing commit records the outcome in the feature doc's Changes section (and CHANGELOG.md if a player would notice), removes the `docs/TODO.md` row and deletes the todo file, per `docs/todo/README.md`. When a todo file is deleted, fix any links to it in other docs: name the slug in backticks, or link the feature doc instead.
+Stop when every todo in the batch is finished or blocked only on the user. A todo is finished when all its steps are ticked and its review passed, or the user settled what the review left. You close it yourself, in one commit that records the outcome in the feature doc's Changes section (and CHANGELOG.md if a player would notice it), removes the `docs/TODO.md` row and deletes the todo file, per `docs/todo/README.md`. When a todo file is deleted, fix any links to it in other docs: name the slug in backticks, or link the feature doc instead.
 
 End with a summary:
 
-- todos finished;
+- todos finished, with each review's verdict;
 - todos blocked, and on what;
 - the final question batch, if any;
 - one in-game checklist, grouped so the user can run it in one session: how to start the game (the CurseForge app, or `./run-pack.sh --world "<save>"`), then for each check, the commands to type and what they should see.
 
-When the user reports the checklist results, close each todo that passed (one commit each, `<feature-name>: close the <slug> todo`), and spawn an implementer for any that failed.
+When the user reports the checklist results, close each todo that passed (one commit each, `<feature-name>: close the <slug> todo`), and spawn an implementer, then a reviewer, for any that failed.

@@ -1,12 +1,12 @@
 ---
 name: quick-complete
-description: Complete one todo from docs/todo/ directly in this session, without sub-agents - a short check that it is ready, then implement, test and commit each step. Use when the user types /quick-complete, gives the bare path of a todo that is ready to complete, or asks to complete one small or well-defined todo.
+description: Complete one todo from docs/todo/ directly in this session - a short check that it is ready, then implement, test and commit each step, with one sub-agent to review the result. Use when the user types /quick-complete, gives the bare path of a todo that is ready to complete, or asks to complete one small or well-defined todo.
 argument-hint: <todo path or slug>
 ---
 
 # /quick-complete
 
-Complete one todo yourself, in this session, with as little ceremony as the repo rules allow. Don't spawn sub-agents. Quick means no separate plan, brief or review; it doesn't mean skipping tests, docs or the changelog.
+Complete one todo yourself, in this session, with as little ceremony as the repo rules allow. Spawn exactly one sub-agent, the reviewer in step 3, however many steps the todo has. Quick means no separate plan or brief; it doesn't mean skipping tests, docs or the changelog.
 
 Todo: `$ARGUMENTS`
 
@@ -19,7 +19,7 @@ The argument is a todo file path (`docs/todo/<feature-name>-<slug>.md`) or a slu
 3. If open questions block the steps, run `/resolve` on the todo first, then continue here. Questions that no step depends on don't block.
 4. If the todo turns out to be large or risky (many steps across several systems, or changes that are costly to reverse, such as renaming registry IDs), say so in one line and recommend `/detailed-complete`. Go on here only if the user says to.
 
-Otherwise start without waiting for approval.
+Otherwise note the current commit (`git rev-parse HEAD`), which is the base for the review, and start without waiting for approval.
 
 ## 2. Do each step
 
@@ -39,9 +39,15 @@ What a headless run can't show, such as how something looks or plays, goes on an
 
 Ask before pushing a submodule mod's commits, and push nothing else. Don't run `./publish.sh`, `publishCurseForge` or `new-mod.sh --standalone`: those are the user's.
 
-## 3. Finish
+## 3. Review
 
-1. Read the whole diff once (`git diff <commit before you started>..HEAD`) against the todo's steps and Decisions, and fix what's wrong.
-2. Stop every process you started, and only those.
-3. If every step is ticked, close the todo per `docs/todo/README.md` in one commit, `<feature-name>: close the <slug> todo`: the outcome in the feature doc's Changes section (and CHANGELOG.md if a player would notice it), the `docs/TODO.md` row removed, the todo file deleted, and links to it in other docs replaced with its slug in backticks or a link to the feature doc.
-4. Give the user a short summary: commits, test results, inferred decisions, anything blocked, and the in-game checklist if there is one. When they report that its checks passed, tick those steps and close the todo.
+When every step is committed or waits on the user, stop every process you started, and only those. Then spawn one reviewer with the Agent tool: `subagent_type: "general-purpose"`, `model: "opus"`, `effort: "medium"`. Never use `"fork"`: it would copy your reasoning, and the review must be independent. Don't review the diff yourself as well.
+
+Its prompt: "Read `.claude/skills/review-todo/SKILL.md` and follow it. You were spawned to review." Add the todo path, the range `<base>..HEAD` (and the range in a submodule mod's repo), the steps you did, the test world, and any pre-existing changes to leave alone. Don't argue for your choices in it.
+
+On a `fix` verdict, fix the findings under "Must fix", test again as in step 2 and commit. If you disagree with one, leave it and tell the user why. Fix minor findings only if that's cheap. Don't spawn a second reviewer: check your fixes against the findings yourself. Put the reviewer's questions to the user.
+
+## 4. Finish
+
+1. If every step is ticked, close the todo per `docs/todo/README.md` in one commit, `<feature-name>: close the <slug> todo`: the outcome in the feature doc's Changes section (and CHANGELOG.md if a player would notice it), the `docs/TODO.md` row removed, the todo file deleted, and links to it in other docs replaced with its slug in backticks or a link to the feature doc.
+2. Give the user a short summary: commits, test results, the review's verdict and what you did about its findings, inferred decisions, anything blocked, and the in-game checklist if there is one. When they report that its checks passed, tick those steps and close the todo.
