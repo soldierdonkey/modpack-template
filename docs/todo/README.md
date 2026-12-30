@@ -26,7 +26,18 @@ How multi-step work is tracked. The list of open todos is [../TODO.md](../TODO.m
 - Notes, decisions and dead ends go in the todo file's **Notes** section, not in `TODO.md`.
 - Commits follow [AGENTS.md](../../AGENTS.md) as usual (feature-name prefix, docs in the same commit).
 
-To have Claude Code do the work, use `/quick-complete <todo>` for a small todo, `/detailed-complete <todo>` for one that needs care, or `/bulk-todo` for several ([agent-commands](../features/agent-commands.md)).
+## Which skill to use
+
+Claude Code skills that work on todos. How each one works: [agent-commands](../features/agent-commands.md).
+
+| Situation | Skill | Example |
+| --- | --- | --- |
+| The todo is an outline, or has open questions | `/resolve <path>`: settles them with you, doesn't do the work | A new mechanic whose data format is undecided |
+| One small or well-defined todo | `/quick-complete <todo>`: done in the current session, the cheapest | Add a few recipes, change a config value, fix a tag |
+| One large todo, or one where mistakes are costly | `/detailed-complete <todo>`: each step planned, implemented and reviewed by separate agents | A new mod, or a change to registry IDs that existing worlds use |
+| Several todos, or the whole backlog | `/bulk-todo <todos>` or `/bulk-todo all`: ranked, then done one after another, with your questions batched | Clear the open todos before a release |
+
+Giving only a todo's path runs `/quick-complete` if the todo is ready, and `/resolve` if it isn't ([AGENTS.md](../../AGENTS.md#todos)).
 
 ## Finishing a todo
 

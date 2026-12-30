@@ -49,4 +49,4 @@ Build and publish our mods and packs to CurseForge: `./publish.sh` (see [docs/fe
 - Tell the team before changing shared configs, mod lists, or assets someone else is editing.
 - Before marking work done: launch the instance, check the feature, and check for new errors.
 
-Contributors (people and agents): read [AGENTS.md](AGENTS.md) for the documentation and commit rules.
+Contributors (people and agents): read [AGENTS.md](AGENTS.md) for the documentation and commit rules. For the Claude Code skills that plan and complete todos, see [which skill to use](docs/todo/README.md#which-skill-to-use).

@@ -13,6 +13,8 @@ Project skills for Claude Code, stored in `.claude/skills/<name>/SKILL.md`. Each
 
 ## How it works
 
+Which skill fits which situation: [todo workflow](../todo/README.md#which-skill-to-use).
+
 ### /resolve
 
 The recommended way to fill out a skeleton plan, such as a new `docs/todo/<feature-name>-<slug>.md`. Write the outline with its open questions marked, then run `/resolve <path>`. The full procedure is in the skill file. In short:
@@ -36,7 +38,6 @@ All three carry out todos from `docs/todo/` ([workflow](../todo/README.md)). Wit
 | Agents | None | Planner, implementer and reviewer for each step, one at a time | One implementer at a time, up to about 3 read-only research agents beside it |
 | Effort | The session's own | High | Medium |
 | Order | As the todo lists its steps | As the todo lists its steps | Dependencies, readiness, then bugs first and oldest first |
-| Use it for | A small or well-defined todo; what the bare path of a ready todo runs | A todo where mistakes are costly | Clearing a backlog |
 
 - **One implementer at a time**, because they share the checkout, `mods/` and the one game instance run-pack can start. Read-only agents never build a mod: that replaces its jar in `mods/`.
 - **Tests** follow AGENTS.md rule 7. The session picks a throwaway world first, and asks if there is none. What a headless run can't show ends up in one in-game checklist for the user.
@@ -52,6 +53,7 @@ None.
 - __DATE__: Created from the modpack template. Not yet tested in this instance.
 - 2026-12-29 (template): added `/detailed-complete` and `/bulk-todo`, and `/resolve` now updates the docs that mention a resolved question. Adapted from the soulrend-rust-edition repo. None of the three has been run in a pack yet.
 - 2026-12-29 (template): `/resolve` moved from `.claude/commands/` to `.claude/skills/`, beside the others; added `/quick-complete`, which the bare path of a ready todo now runs. Not yet run on a real todo.
+- 2026-12-29 (template): added a table of use cases to the todo workflow; the comparison here covers only how the skills work.
 
 ## Gotchas
 
