@@ -86,7 +86,7 @@ mod-src/*/.gradle/
 mod-src/*/run/
 mod-src/*/bin/
 # Pack publishing
-python/publish/build/
-python/publish/.gradle/
+tools/scripts/publish/build/
+tools/scripts/publish/.gradle/
 # Rust tools
 /tools/*/target/

@@ -9,8 +9,8 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 | `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder` (a [submodule](docs/features/submodules.md)). New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
 | `config/`, `defaultconfigs/` | Mod configs, and server config defaults copied into new worlds. |
 | `datapacks/`, `resourcepacks/` | Every pack here is always loaded, by [packfinder](docs/features/packfinder.md) (priority in `config/packfinder/`). All custom data lives in `datapacks/__PACK_ID___*`. |
-| `python/` | Helper and generator scripts, one folder per area (`instance/`, `publish/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |
-| `tools/` | Rust apps (`fetch`, `run_pack`). |
+| `python/` | Python helper and generator scripts, one folder per area (`instance/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |
+| `tools/` | Rust apps (`fetch`, `run_pack`), and shell and Gradle helpers in `scripts/<area>/` (`publish/`). |
 | `run-pack.sh` | Launch the instance from the shell, headless smoke tests, commands in the running world. See [docs/features/run-pack.md](docs/features/run-pack.md). |
 | `fetch.sh`, `mods.json` | Mod, resource pack and shader pack manifest, and the script that downloads and verifies `mods/`, `resourcepacks/` and `shaderpacks/` from it. See [docs/features/fetch.md](docs/features/fetch.md). |
 | `publish.sh` | Build and upload our mods and packs to CurseForge. See [docs/features/mod-publishing.md](docs/features/mod-publishing.md). |

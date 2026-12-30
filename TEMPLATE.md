@@ -43,7 +43,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `fetch.sh`, `mods.json`, `tools/fetch/` | Rust tool; cache and user agent renamed per pack. `mods.json` starts with packfinder only. | [fetch](docs/features/fetch.md) |
 | `python/instance/` | New in the template, not from Winterheart. Pack name and Forge version filled in. | [instance-file](docs/features/instance-file.md) |
 | `run-pack.sh`, `tools/run_pack/` | Rust tool; listener port and env var renamed per pack | [run-pack](docs/features/run-pack.md) |
-| `publish.sh`, `python/publish/` | Names changed. Unlike Winterheart, submodule mods are published only when named. | [mod-publishing](docs/features/mod-publishing.md) |
+| `publish.sh`, `tools/scripts/publish/` | Names changed. Unlike Winterheart, submodule mods are published only when named. | [mod-publishing](docs/features/mod-publishing.md) |
 | `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules` | [submodules](docs/features/submodules.md) |
 
 Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot, todos) and its pack-specific generators (`python/core/`, `python/structures/`, …), as well as `tools/guide_editor` and `tools/worldpainter`.
@@ -70,7 +70,7 @@ Not copied: Winterheart's pack content (its other mods, datapacks, configs, plot
 
 ## Fixed choices
 
-- Minecraft 1.20.1, Forge 47.x, ForgeGradle 6, Gradle 8.8, JDK 17 or 21. Pack formats are 15. Another version needs changes to `mod-src/_template/gradle.properties`, the `pack.mcmeta` files, `python/publish/build.gradle` (`addGameVersion`) and the Java in `mod-src/`.
+- Minecraft 1.20.1, Forge 47.x, ForgeGradle 6, Gradle 8.8, JDK 17 or 21. Pack formats are 15. Another version needs changes to `mod-src/_template/gradle.properties`, the `pack.mcmeta` files, `tools/scripts/publish/build.gradle` (`addGameVersion`) and the Java in `mod-src/`.
 - run-pack also supports Windows (untested there), unlike Winterheart's, which is macOS only.
 - packfinder loads every pack in `datapacks/` and `resourcepacks/`.
 

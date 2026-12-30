@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds and uploads our mods (mod-src/) and our datapacks and resource packs to CurseForge, then bumps the
 # version of each one that was uploaded. Mod jars replace the ones in mods/; pack zips are written to
-# python/publish/build/libs/. A pack is ours when its folder has a pack.properties.
+# tools/scripts/publish/build/libs/. A pack is ours when its folder has a pack.properties.
 # Usage: ./publish.sh                                  every mod and pack, except submodule mods
 #        ./publish.sh __PACK_ID__ __PACK_ID___core   only these
 # A submodule mod is built and uploaded only when named. A run with no names says which ones were updated.
@@ -118,7 +118,7 @@ for dir in ${packs[@]+"${packs[@]}"}; do
     props="$dir/pack.properties"
     version=$(prop "$props" pack_version)
     project=$(prop "$props" curseforge_project_id | tr -d '[:space:]')
-    zip="python/publish/build/libs/$pack-$version.zip"
+    zip="tools/scripts/publish/build/libs/$pack-$version.zip"
     [ -f "$dir/pack.mcmeta" ] && [ -f "$dir/README.md" ] || { echo "$dir needs a pack.mcmeta and a README.md" >&2; exit 1; }
 
     upload=no
@@ -129,7 +129,7 @@ for dir in ${packs[@]+"${packs[@]}"}; do
     echo "==> $pack $version: ${tasks[*]}"
     rm -f "$zip"
     # The packs have no build of their own: one shared Gradle project, run with the template's wrapper.
-    mod-src/_template/gradlew -p python/publish "-Ppack_dir=$root/$dir" "${tasks[@]}"
+    mod-src/_template/gradlew -p tools/scripts/publish "-Ppack_dir=$root/$dir" "${tasks[@]}"
     [ -f "$zip" ] || { echo "Built zip not found: $zip" >&2; exit 1; }
 
     built+=("$zip")

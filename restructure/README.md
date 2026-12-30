@@ -59,7 +59,7 @@ grep -rn "<folder you plan to move>" kubejs config python tools    # who reads i
 | Your own mod jars and sources | `mod-src/<mod_id>/`, jar tracked in `mods/` | Jars named `<mod_id>-<version>.jar` are recognised as yours. |
 | Global datapacks (Paxi, Open Loader, KubeJS `data/`, …) | `datapacks/<pack_id>_<area>/` | [packfinder](../docs/features/packfinder.md) replaces the loader mod. |
 | Global resource packs of your own | `resourcepacks/<pack_id>_<area>/` | Add them to `config/packfinder/resourcepack_order.json`. |
-| Generators and helper scripts | `python/<area>/` | Rust apps go in `tools/<name>/`. |
+| Python generators and helper scripts | `python/<area>/` | Shell and Gradle helpers go in `tools/scripts/<area>/`, Rust apps in `tools/<name>/`. |
 | KubeJS or CraftTweaker scripts | Stay where the mod reads them | The template wants logic in mods. Write down the exception and add a todo. |
 | Settings in `config/`, `defaultconfigs/` | Stay, tracked | |
 | Worlds, logs, crash reports, screenshots, caches, launcher files, per-player files | Untracked | Covered by the template's `.gitignore`. |

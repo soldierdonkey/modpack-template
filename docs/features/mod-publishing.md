@@ -7,7 +7,7 @@
 - `publish.sh`: the command.
 - `mod-src/*/build.gradle`: each mod's `publishCurseForge` (from the template).
 - `mod-src/*/gradle.properties`: `curseforge_project_id`, `curseforge_release_type`, `mod_version`.
-- `python/publish/build.gradle`, `python/publish/settings.gradle`: shared Gradle project that zips one pack (`packZip`) and uploads it.
+- `tools/scripts/publish/build.gradle`, `tools/scripts/publish/settings.gradle`: shared Gradle project that zips one pack (`packZip`) and uploads it.
 - `datapacks/__PACK_ID___*/pack.properties`, `resourcepacks/__PACK_ID___assets/pack.properties`: pack name, version, `curseforge_project_id`, release type.
 - `datapacks/__PACK_ID___*/README.md`, `resourcepacks/__PACK_ID___assets/README.md`: what each pack does and needs; the text for its CurseForge description.
 - `datapacks/__PACK_ID___*/CHANGELOG.md`, `resourcepacks/__PACK_ID___assets/CHANGELOG.md`: release notes.
@@ -42,7 +42,7 @@ A mod with no such commit counts as never published, so it is always reported.
 
 1. If `JAVA_HOME` is unset, it uses Gradle's downloaded JDK 17 (`~/.gradle/jdks/*17*`). Failing that, it uses an installed JDK 21 (`/usr/libexec/java_home -v 21`). Gradle 8.8 can't compile build scripts on JDK 22+.
 2. For each mod, it clears `build/libs` and runs `./gradlew build` (plus `jarJar` if the mod's build uses `jarJar.enable()`). It deletes that mod's `mods/<mod_id>-<version>.jar` files and copies the new jar in as `mods/<mod_id>-<mod_version>.jar` (the `-all` build for jarJar mods).
-3. For each pack, it runs `packZip` through the mod template's Gradle wrapper, writing `python/publish/build/libs/<pack>-<pack_version>.zip` with `pack.mcmeta` at the root. `pack.properties`, `CHANGELOG.md` and `.DS_Store` are left out. The instance keeps using the folder.
+3. For each pack, it runs `packZip` through the mod template's Gradle wrapper, writing `tools/scripts/publish/build/libs/<pack>-<pack_version>.zip` with `pack.mcmeta` at the root. `pack.properties`, `CHANGELOG.md` and `.DS_Store` are left out. The instance keeps using the folder.
 4. `publishCurseForge` runs only when a `curseforge_project_id` and a token are set (`CURSEFORGE_TOKEN`, or `curseforge_token=` in `~/.gradle/gradle.properties`), and for mods, when the build has that task. Otherwise it prints why nothing was uploaded.
 5. After a successful upload, it bumps `mod_version` or `pack_version`: the last number before any `-<minecraft>` suffix goes up by one (`1.0.0` → `1.0.1`, `2.12-1.20.1` → `2.13-1.20.1`). Anything not uploaded keeps its version.
 6. It stops at the first failure.
@@ -62,6 +62,7 @@ A CurseForge project page, including its description, logo and license, is set u
 
 ## Changes
 
+- 2026-12-29 (template): moved the shared pack Gradle project from `python/` to `tools/scripts/publish/`, since it isn't Python. Pack zips are now written to `tools/scripts/publish/build/libs/`. No change to what is zipped or uploaded. Tested by building both starter packs with `publish.sh`; no upload was run.
 - 2026-12-29 (template): the version bump after an upload works with GNU sed too (Git Bash, Linux). It used `sed -i ''`, which is macOS syntax, so the script stopped after the upload. Tested with macOS sed on copies of the properties files, without an upload; not run with GNU sed.
 - __DATE__: Created from the modpack template. Not yet tested in this instance.
 
