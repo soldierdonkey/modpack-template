@@ -50,8 +50,8 @@ The rehearsal had no app step. It used a hand-written stand-in:
 From the template folder:
 
 ```sh
-python3 -I restructure/unpack-mrpack.py keo-optimized.mrpack <instance-dir> --dry-run
-python3 -I restructure/unpack-mrpack.py keo-optimized.mrpack <instance-dir>
+restructure/unpack-mrpack.sh keo-optimized.mrpack <instance-dir> --dry-run
+restructure/unpack-mrpack.sh keo-optimized.mrpack <instance-dir>
 ```
 
 ```
@@ -76,7 +76,7 @@ No collisions. It ran `git init` and added the packfinder submodule.
 The index already holds what the manifest needs, so copy it in first:
 
 ```sh
-python3 -I restructure/unpack-mrpack.py keo-optimized.mrpack <instance-dir> --manifest
+restructure/unpack-mrpack.sh keo-optimized.mrpack <instance-dir> --manifest
 ```
 
 ```

@@ -18,7 +18,7 @@ The goal of a restructure is **the same game in a new layout**. Don't update mod
 | A git repo of the instance | **A** | Generating it in a staging folder and merging |
 | A CurseForge instance with no git | **B** | Running `new-pack.sh` on the instance folder |
 | A CurseForge export zip (`manifest.json` + `overrides/`) | **B** | Import it in the CurseForge app first, which makes an instance |
-| A Modrinth `.mrpack` | **B** | Create an empty instance and unpack into it ([`unpack-mrpack.py`](unpack-mrpack.py)) |
+| A Modrinth `.mrpack` | **B** | Create an empty instance and unpack into it ([`unpack-mrpack.sh`](unpack-mrpack.sh), needs Rust) |
 
 The template only supports Minecraft 1.20.1 with Forge 47.x. For anything else, read [Fixed choices](../TEMPLATE.md#fixed-choices) before starting. For Fabric, NeoForge or another version, this is a port, not a restructure.
 

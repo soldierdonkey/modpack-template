@@ -1,0 +1,16 @@
+[package]
+name = "unpack_mrpack"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "unpack-mrpack"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+ureq = "2"
+url = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
