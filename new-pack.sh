@@ -8,7 +8,7 @@
 # but must not be a git repo yet, and no template file may already exist in it.
 #
 # The template's git submodules are added to the new pack from their own repos, at the commits recorded here,
-# so this needs network access and a git clone of the template.
+# so this needs network access and a git clone of the template. Needs Rust too: it builds tools/new_pack.
 #
 # Options:
 #   --description TEXT  one sentence for README.md (default: a TODO)
@@ -48,6 +48,8 @@ done
 [ -n "$DESC" ] || DESC="TODO: one sentence on what the pack is."
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
+cargo build --quiet --release --manifest-path "$HERE/tools/new_pack/Cargo.toml"
+TOOL="$HERE/tools/new_pack/target/release/new-pack"
 mkdir -p "$TARGET"
 TARGET="$(cd "$TARGET" && pwd)"
 [ "$TARGET" = "$HERE" ] && { echo "Target is the template itself" >&2; exit 1; }
@@ -56,7 +58,7 @@ TARGET="$(cd "$TARGET" && pwd)"
 # Minecraft and Forge versions from the CurseForge instance, if there is one
 INSTANCE="$TARGET/minecraftinstance.json"
 if [ -f "$INSTANCE" ]; then
-  read -r MC LOADER < <(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("gameVersion",""), (d.get("baseModLoader") or {}).get("name",""))' "$INSTANCE")
+  read -r MC LOADER < <("$TOOL" instance "$INSTANCE")
   if [ "$MC" != 1.20.1 ] || [[ "$LOADER" != forge-* ]]; then
     echo "The instance is Minecraft '$MC' with '$LOADER'. The template is built for Minecraft 1.20.1 with Forge." >&2
     [ "$FORCE" = yes ] || { echo "Pass --force-version to continue anyway." >&2; exit 1; }
@@ -74,7 +76,7 @@ TODAY="$(date +%Y-%m-%d)"
 # The template's submodules, as "path url branch commit"
 SUBMODULES=()
 # Tracked paths the template keeps to itself, as a grep -E pattern (submodules are added below)
-EXCLUDE='^(new-pack\.sh|TEMPLATE\.md|\.gitmodules|restructure/.*)$|(^|/)\.DS_Store$|^\.git/'
+EXCLUDE='^(new-pack\.sh|TEMPLATE\.md|\.gitmodules|(restructure|tools/new_pack|tools/unpack_mrpack)/.*)$|(^|/)\.DS_Store$|^\.git/'
 if [ -f "$HERE/.gitmodules" ]; then
   while read -r key path; do
     key="${key%.path}"
@@ -162,23 +164,7 @@ done <<< "$FILES"
 # Fill placeholders in the copied text files. Leaves __MOD_*__ alone: those belong to mod-src/_template/.
 LIST="$(mktemp)"; trap 'rm -f "$LIST"' EXIT
 printf '%s\n' "${COPIED[@]}" > "$LIST"
-python3 - "$LIST" "$TARGET" "$ID" "$NAME" "$CLASS" "$UPPER" "$DESC" "$AUTHOR" "$GROUP" "$GROUP_PATH" "$FORGE" "$PORT" "$TODAY" <<'PY2'
-import os, sys
-listfile, root, *vals = sys.argv[1:]
-keys = ["__PACK_ID__", "__PACK_NAME__", "__PACK_CLASS__", "__PACK_UPPER__", "__PACK_DESCRIPTION__", "__AUTHOR__",
-        "__GROUP__", "__GROUP_PATH__", "__FORGE_VERSION__", "__RCON_PORT__", "__DATE__"]
-for rel in open(listfile).read().splitlines():
-    p = os.path.join(root, rel)
-    try:
-        s = open(p, encoding="utf-8").read()
-    except UnicodeDecodeError:
-        continue  # jars and other binaries
-    t = s
-    for k, v in zip(keys, vals):
-        t = t.replace(k, v)
-    if t != s:
-        open(p, "w", encoding="utf-8").write(t)
-PY2
+"$TOOL" fill "$LIST" "$TARGET" "$ID" "$NAME" "$CLASS" "$UPPER" "$DESC" "$AUTHOR" "$GROUP" "$GROUP_PATH" "$FORGE" "$PORT" "$TODAY"
 
 # Core mod: scaffold it from the mod template, then overlay its sources (main class, run-pack listener)
 chmod +x "$TARGET"/*.sh "$TARGET"/mod-src/*/gradlew "$TARGET/mod-src/_template/new-mod.sh"

@@ -1,0 +1,11 @@
+[package]
+name = "new_pack"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "new-pack"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"

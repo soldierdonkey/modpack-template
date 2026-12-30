@@ -2,13 +2,15 @@
 
 Skeleton for a new modpack development repository, based on the Winterheart repo's layout. `new-pack.sh` copies it into a CurseForge instance folder and fills in the placeholders. The result is a repo with the same rules, docs layout and tooling as Winterheart, with no pack content.
 
-This file, `new-pack.sh` and `restructure/` stay here and are not copied. Everything else that git tracks in this folder is the skeleton.
+This file, `new-pack.sh`, `restructure/`, `tools/new_pack/` and `tools/unpack_mrpack/` stay here and are not copied. Everything else that git tracks in this folder is the skeleton.
 
 To move a modpack that already exists into this layout, follow [restructure/README.md](restructure/README.md).
 
 ## Create a pack
 
-> **Windows:** run the `.sh` scripts in Git Bash. `new-pack.sh` also needs `python3` on PATH. See the [README note](README.md#getting-started) for details.
+Needs git and [Rust](https://rustup.rs): `new-pack.sh` builds its helper in `tools/new_pack/` with cargo.
+
+> **Windows:** run the `.sh` scripts in Git Bash. See the [README note](README.md#getting-started) for details.
 
 1. Create the instance in the CurseForge app (Minecraft 1.20.1, Forge 47.x) and launch it once, so Forge and its libraries are installed.
 2. From this folder:
@@ -34,7 +36,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `.gitignore`, `.gitattributes` | Generic sections only. Winterheart's mod-specific config lines are left out. | |
 | `.claude/skills/`, `.claude/settings.json` | `/resolve` extended and made a skill; `/detailed-complete` and `/bulk-todo` adapted from soulrend-rust-edition; `/quick-complete` new in the template | [agent-commands](docs/features/agent-commands.md) |
 | `docs/` | `README.md` (feature index), `feature-map.md`, `data-map.md`, `TODO.md`, `_template.md`, `todo/`, `audits/`, and the feature docs listed in this table | |
-| `mod-src/_template/` | Mod template + `new-mod.sh`, with group, author and pack name filled in | [mod-template](docs/features/mod-template.md) |
+| `mod-src/_template/`, `tools/new_mod/` | Mod template + `new-mod.sh` and its Rust helper, with group, author and pack name filled in | [mod-template](docs/features/mod-template.md) |
 | `mod-src/<pack_id>/` | New core mod: scaffolded with `new-mod.sh`, plus run-pack's command listener (`remote/`) | [core](docs/features/core.md) |
 | `mod-src/packfinder/`, `mods/packfinder-1.4.0.jar` | Submodule of [packfinder](https://github.com/soldierdonkey/packfinder) at the template's commit, and the tracked jar | [packfinder](docs/features/packfinder.md) |
 | `datapacks/<pack_id>_core/` | Empty starter datapack with `pack.properties`, README, CHANGELOG | [core](docs/features/core.md) |
