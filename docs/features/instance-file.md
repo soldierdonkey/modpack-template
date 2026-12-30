@@ -32,10 +32,11 @@ The tool makes no network requests (cargo downloads its crates on the first buil
 | `--forge` | command line | `__FORGE_VERSION__` | Forge build |
 | `--memory <MB>` | command line | none | Sets `allocatedMemory` and turns on the memory override |
 | `--force` | command line | off | Replace an existing file, keeping a `.bak` |
-| `MC_INSTALL` | environment | `~/Documents/curseforge/minecraft/Install` | CurseForge install dir |
+| `MC_INSTALL` | environment | same as [run-pack](run-pack.md#config--tunables) | CurseForge install dir |
 
 ## Changes
 
+- 2026-12-29 (template): the CurseForge install dir is looked up as in run-pack: `MC_INSTALL`, then `../../Install`, then the app's default location for the OS. Tested on macOS with a fake install for each of the three. For Windows only type-checked.
 - 2026-12-29 (template): ported from Python to Rust, with the same options and output. Tested on macOS with Winterheart's 156 listed files: the same JSON as the Python version apart from random IDs and times, for each of the three `baseModLoader` origins. Takes about 1.6 s instead of 11 s. Not run on Windows.
 - __DATE__: Created from the modpack template. Not yet tested in this instance.
 

@@ -30,7 +30,8 @@ Writes minecraftinstance.json for a clone that has none. Run ./fetch.sh first.
   --force            replace an existing minecraftinstance.json, keeping it as a .bak file
   --help             show this text
 
-Environment: MC_INSTALL overrides the CurseForge install dir (default: ~/Documents/curseforge/minecraft/Install).";
+Environment: MC_INSTALL overrides the CurseForge install dir (default: ../../Install, else the app's
+default location).";
 
 struct Options {
     name: String,
@@ -86,12 +87,23 @@ fn game_dir() -> Result<PathBuf, String> {
     })
 }
 
-fn install_dir() -> Result<PathBuf, String> {
+/// The CurseForge install dir, found the way run-pack finds it (default_install in tools/run_pack/src/main.rs):
+/// MC_INSTALL, else <minecraft>/Install/ next to the Instances/ folder, else the app's default location.
+fn install_dir(root: &Path) -> PathBuf {
     if let Some(dir) = env("MC_INSTALL") {
-        return Ok(PathBuf::from(dir));
+        return PathBuf::from(dir);
     }
-    let home = env("HOME").or_else(|| env("USERPROFILE")).ok_or("neither HOME nor USERPROFILE is set")?;
-    Ok(Path::new(&home).join("Documents/curseforge/minecraft/Install"))
+    if let Some(install) = root.ancestors().nth(2).map(|m| m.join("Install")) {
+        if install.join("versions").is_dir() {
+            return install;
+        }
+    }
+    let (home, default) = if cfg!(windows) {
+        ("USERPROFILE", "curseforge/minecraft/Install")
+    } else {
+        ("HOME", "Documents/curseforge/minecraft/Install")
+    };
+    Path::new(&env(home).unwrap_or_default()).join(default)
 }
 
 fn run(options: &Options) -> Result<(), String> {
@@ -102,7 +114,7 @@ fn run(options: &Options) -> Result<(), String> {
     }
     let guid = uuid::Uuid::new_v4().to_string();
     let now = jiff::Timestamp::now().strftime("%Y-%m-%dT%H:%M:%S.%6fZ").to_string();
-    let (loader, origin) = loader::mod_loader(&options.forge, &install_dir()?, root.parent().unwrap_or(&root))?;
+    let (loader, origin) = loader::mod_loader(&options.forge, &install_dir(&root), root.parent().unwrap_or(&root))?;
     let addons = addons::list(&root, &guid, &now)?;
     let count = addons.len();
 
