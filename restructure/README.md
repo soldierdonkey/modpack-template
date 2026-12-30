@@ -74,6 +74,8 @@ Decide these with the pack's owner before step 2:
 
 ## 2. Add the skeleton
 
+> **Windows:** run the commands in this guide in Git Bash ([limits](../README.md#getting-started)). It doesn't include `rsync`, which path A uses, so install that separately.
+
 **Path B** (no git repo): run `new-pack.sh` on the instance folder, from the template.
 
 ```sh

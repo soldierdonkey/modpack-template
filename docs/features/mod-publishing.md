@@ -66,6 +66,7 @@ A CurseForge project page, including its description, logo and license, is set u
 
 ## Gotchas
 
+- On Windows, run `publish.sh` in Git Bash. The version bump after an upload fails there, because `sed -i ''` is macOS syntax: the upload goes through, but the script stops before raising `mod_version`/`pack_version`. Raise it by hand.
 - A version bump in a submodule mod is made in that mod's repo. Commit it there on its own, then see [submodules](submodules.md). A bump committed together with source changes isn't recognised as a publish, so the mod keeps being reported as updated.
 - The reverse also holds: a bump committed on its own by hand looks like a publish, and hides the edits before it. Bump by hand in the same commit as a source change.
 - Never commit the token. It is read only from the environment or the user-level `~/.gradle/gradle.properties`.

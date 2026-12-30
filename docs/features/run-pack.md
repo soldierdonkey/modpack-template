@@ -117,6 +117,7 @@ Replies come in 4096-byte packets, and one shorter than 4096 bytes ends the repl
 - Stopping a headless client without a world loaded falls back to SIGTERM, which can segfault in GLFW teardown and make macOS show "Java quit unexpectedly". The world is saved before that. To end a run early, signal the **script** (`kill -INT <pid>`), not java, so it can send `quit` first. To close a game left running, use `./run-pack.sh --send quit`.
 - The listener runs any command at permission 4 for whoever has the password in `local/run-pack/rcon-password`. It binds 127.0.0.1 only.
 - `--world` names a folder in `saves/`. Use a throwaway copy (e.g. `saves/Smoke Test`): joining a world writes chunks and player data to it.
+- Does not build on Windows, even in Git Bash: `tools/run_pack/src/main.rs` uses Unix-only APIs (`std::os::unix`, `libc::kill`). Launch from the CurseForge app there.
 - macOS only: the library rules evaluate `os.name` as `osx`, and the Java path is a macOS bundle path.
 - Offline mode: multiplayer servers with `online-mode=true` reject the client.
 - Forge must already be installed by CurseForge. Launch the instance from the app once after changing the Forge version.

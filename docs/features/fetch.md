@@ -81,4 +81,4 @@ A differing file, or one that is no longer listed but matches what the tool reco
 - Updating a shader pack usually changes its file name. Players who had the old one selected must select the new one, and their settings for it (`shaderpacks/<file>.txt`) don't carry over.
 - `--generate` refuses to empty a list. After removing the last resource pack or shader pack, delete its entry from `mods.json` by hand.
 - `--generate` can report `no download source` for a jar whose download URL still works. It finds Modrinth sources only by SHA-1 (`/v2/version_files`), which answers only for what Modrinth's public API shows. If a project was removed or hidden, the lookup is empty although the CDN may still serve the file. A build Modrinth never hosted gives the same result. An entry already in `mods.json` with the same SHA-1 is kept, so a known URL can be added by hand (`source: modrinth` with `url`, `sha1`, `size`), but such a file may disappear, so prefer a version that is still listed.
-- Windows is untested, and the wrapper needs a bash shell.
+- Windows is untested. Run the wrapper in Git Bash ([README](../../README.md#getting-started)).
