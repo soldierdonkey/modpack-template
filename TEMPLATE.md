@@ -41,7 +41,7 @@ Submodules are not copied as files. The script adds each one to the new pack fro
 | `resourcepacks/<pack_id>_assets/` | Empty in-house resource pack | [resource-packs](docs/features/resource-packs.md) |
 | `config/packfinder/resourcepack_order.json`, `defaultconfigs/` | Order file listing the assets pack, empty folder | [mod-configs](docs/features/mod-configs.md) |
 | `fetch.sh`, `mods.json`, `tools/fetch/` | Rust tool; cache and user agent renamed per pack. `mods.json` starts with packfinder only. | [fetch](docs/features/fetch.md) |
-| `python/instance/` | New in the template, not from Winterheart. Pack name and Forge version filled in. | [instance-file](docs/features/instance-file.md) |
+| `generate-instance.sh`, `tools/generate_instance/` | Rust tool. New in the template, not from Winterheart. Pack name and Forge version filled in. | [instance-file](docs/features/instance-file.md) |
 | `run-pack.sh`, `tools/run_pack/` | Rust tool; listener port and env var renamed per pack | [run-pack](docs/features/run-pack.md) |
 | `publish.sh`, `tools/scripts/publish/` | Names changed. Unlike Winterheart, submodule mods are published only when named. | [mod-publishing](docs/features/mod-publishing.md) |
 | `update-pointers.sh` | Unchanged apart from a check for an empty `.gitmodules` | [submodules](docs/features/submodules.md) |
