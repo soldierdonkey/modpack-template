@@ -9,7 +9,7 @@ Development instance of the **__PACK_NAME__** modpack. __PACK_DESCRIPTION__ Mine
 | `mod-src/` | Source for our own Forge mods: `__PACK_ID__` (core) and `packfinder` (a [submodule](docs/features/submodules.md)). New mods start from `mod-src/_template/new-mod.sh`; ones useful beyond this pack can be [submodules](docs/features/submodules.md) with their own repos. Built jars go to `mods/`. |
 | `config/`, `defaultconfigs/` | Mod configs, and server config defaults copied into new worlds. |
 | `datapacks/`, `resourcepacks/` | Every pack here is always loaded, by [packfinder](docs/features/packfinder.md) (priority in `config/packfinder/`). All custom data lives in `datapacks/__PACK_ID___*`. |
-| `python/` | Helper and generator scripts, one folder per area (`publish/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |
+| `python/` | Helper and generator scripts, one folder per area (`instance/`, `publish/`). See [docs/feature-map.md](docs/feature-map.md) for what each belongs to. |
 | `tools/` | Rust apps (`fetch`, `run_pack`). |
 | `run-pack.sh` | Launch the instance from the shell, headless smoke tests, commands in the running world. See [docs/features/run-pack.md](docs/features/run-pack.md). |
 | `fetch.sh`, `mods.json` | Mod, resource pack and shader pack manifest, and the script that downloads and verifies `mods/`, `resourcepacks/` and `shaderpacks/` from it. See [docs/features/fetch.md](docs/features/fetch.md). |
@@ -30,8 +30,9 @@ Not tracked (see [.gitignore](.gitignore)): worlds, logs, crash dumps, launcher 
 
 1. Clone the repo with its submodules (`git clone --recurse-submodules`) into a CurseForge instance folder (the repo root is the instance root). Then run the [one-time git setup](docs/features/submodules.md#setting-up-a-clone).
 2. Run `./fetch.sh` to download the mods, resource packs and shader packs (needs [Rust](https://rustup.rs); it walks you through the few manual downloads). Run it again after a pull that changes `mods.json`.
-3. Launch the instance with Forge __FORGE_VERSION__ on Minecraft 1.20.1.
-4. Edit configs, datapacks or resource packs, then reload (`/reload` for datapacks, F3+T for resource packs) and test. Mod code changes need a rebuild (below) and a restart.
+3. If the folder has no `minecraftinstance.json` (it wasn't created in the CurseForge app), run `python3 python/instance/generate_instance.py` and restart the app. See [docs/features/instance-file.md](docs/features/instance-file.md).
+4. Launch the instance with Forge __FORGE_VERSION__ on Minecraft 1.20.1.
+5. Edit configs, datapacks or resource packs, then reload (`/reload` for datapacks, F3+T for resource packs) and test. Mod code changes need a rebuild (below) and a restart.
 
 Building one of our own mods (needs JDK 17 or 21; the jar is copied into `mods/`):
 

@@ -1,0 +1,43 @@
+# instance-file
+
+`python/instance/generate_instance.py` writes `minecraftinstance.json`, the CurseForge app's instance file, for a clone that has none. The file is untracked because it holds local paths and per-player state. Without it the app skips the folder, and [run-pack](run-pack.md) and `./fetch.sh --generate` lack their launcher data.
+
+## Files
+
+- `python/instance/generate_instance.py`: the generator (Python 3 standard library only).
+
+## How it works
+
+```
+./fetch.sh                                       # the files must be in place first
+python3 python/instance/generate_instance.py     # then restart the CurseForge app
+```
+
+1. An existing `minecraftinstance.json` stops the script. `--force` renames it to `minecraftinstance.json.<time>.bak` and writes a new one.
+2. `baseModLoader` is copied from another instance in the parent folder on the same Forge build. Otherwise it is built from `<install>/versions/forge-<version>/forge-<version>.json`, without `installProfileJson`. If that Forge build isn't installed, only its name and URLs are written.
+3. `installedAddons` gets every `mods` and `resourcepacks` entry of `mods.json` that has a `projectId` and `fileId`. Each file must match its SHA-1, or the script lists the bad ones and writes nothing. It computes the CurseForge fingerprint (MurmurHash2, seed 1, whitespace bytes removed) and MD5 from the file.
+4. `allowModDistribution` is true only for `curseforge` entries, so `./fetch.sh --generate` picks the same [sources](fetch.md#sources) again.
+
+It makes no network requests. Authors, thumbnails, categories, dependencies and `latestFile` are not in `mods.json` and are left empty.
+
+## Config / tunables
+
+| Key | File | Default | Effect |
+| --- | --- | --- | --- |
+| `--name` | command line | `__PACK_NAME__` | Instance name in the app |
+| `--forge` | command line | `__FORGE_VERSION__` | Forge build |
+| `--memory <MB>` | command line | none | Sets `allocatedMemory` and turns on the memory override |
+| `--force` | command line | off | Replace an existing file, keeping a `.bak` |
+| `MC_INSTALL` | environment | `~/Documents/curseforge/minecraft/Install` | CurseForge install dir |
+
+## Changes
+
+- __DATE__: Created from the modpack template. Not yet tested in this instance.
+
+## Gotchas
+
+- Importing a generated file into the CurseForge app is untested. The app's log (`~/Library/Application Support/CurseForge/agent/logs/`) says whether it imported or skipped a folder.
+- Prefer creating the instance in the app when you can: the app's own file is more complete.
+- `repo` files, `modrinth` files without a CurseForge project, and shader packs are not listed.
+- Close the app before using `--force`, so it can't overwrite the new file.
+- A Forge build that isn't installed still has to be installed by the app before run-pack works.
