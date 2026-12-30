@@ -24,6 +24,6 @@ One row per feature. Name = doc filename = CHANGELOG/commit prefix. Paths and de
 | run-pack | [features/run-pack.md](features/run-pack.md) | `run-pack.sh`, `tools/run_pack/`, `mod-src/__PACK_ID__/.../remote/` |
 | resource-packs | [features/resource-packs.md](features/resource-packs.md) | `resourcepacks/` |
 | mod-configs | [features/mod-configs.md](features/mod-configs.md) | `config/` |
-| agent-commands | [features/agent-commands.md](features/agent-commands.md) | `.claude/commands/` |
+| agent-commands | [features/agent-commands.md](features/agent-commands.md) | `.claude/commands/`, `.claude/skills/` |
 
 Rows marked _todo_ have no feature doc yet. Write the doc the next time you touch that feature, and replace _todo_ with a link.
